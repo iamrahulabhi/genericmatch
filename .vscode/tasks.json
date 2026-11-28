@@ -1,0 +1,94 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Test Go",
+      "type": "process",
+      "command": "go",
+      "args": [
+        "test",
+        "-v",
+        "./..."
+      ],
+      "problemMatcher": [],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Run CLI example",
+      "type": "process",
+      "command": "go",
+      "args": [
+        "run",
+        "./cmd/genericmatch"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Build WASM",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "data/scripts/build_wasm.py"
+      ],
+      "problemMatcher": [],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3",
+          "data/scripts/build_wasm.py"
+        ]
+      }
+    },
+    {
+      "label": "Install web dependencies",
+      "type": "shell",
+      "command": "npm",
+      "args": [
+        "install"
+      ],
+      "problemMatcher": [],
+      "options": {
+        "cwd": "${workspaceFolder}/web"
+      }
+    },
+    {
+      "label": "Start web app",
+      "type": "shell",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "problemMatcher": [],
+      "dependsOn": [
+        "Build WASM",
+        "Install web dependencies"
+      ],
+      "dependsOrder": "sequence",
+      "options": {
+        "cwd": "${workspaceFolder}/web"
+      }
+    },
+    {
+      "label": "Build web app",
+      "type": "shell",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "problemMatcher": [],
+      "dependsOn": [
+        "Build WASM",
+        "Install web dependencies"
+      ],
+      "dependsOrder": "sequence",
+      "options": {
+        "cwd": "${workspaceFolder}/web"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+name: Workspace checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: 'stable'
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: go test ./...
+      - run: go run ./cmd/genericmatch
+      - run: python data/scripts/build_wasm.py
+      - run: npm install
+        working-directory: web
+      - run: npm run build
+        working-directory: web

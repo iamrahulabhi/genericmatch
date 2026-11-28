@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+node_modules/
+web/dist/
+web/public/*.wasm
+web/public/wasm_exec.js
+data/raw/
+coverage.out
+__debug_bin*
+.DS_Store
+/build/

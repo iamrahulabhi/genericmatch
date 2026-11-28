@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug GenericMatch CLI",
+      "type": "go",
+      "request": "launch",
+      "mode": "debug",
+      "program": "${workspaceFolder}/cmd/genericmatch",
+      "args": [
+        "-brand-paise",
+        "12000",
+        "-generic-paise",
+        "8000"
+      ]
+    }
+  ]
+}
