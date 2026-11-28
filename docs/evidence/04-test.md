@@ -12,6 +12,19 @@ Suggested evidence — Executed tests, golden set results, and observed failure 
 
 ## Result
 
+2026-11-28. All six Jan Aushadhi parser tests passed with Python 3.12 and pdfplumber 0.11.11. A separate extraction check used a generated two-page PDF with repeated column headers and a row split across pages. It returned one completed record with an MRP of 1,250 paise. The CLI also returned exit status 1 for a missing source PDF.
+
+2026-11-28 brand and golden-set check. The A–Z CSV contained 253,973 allopathic rows. The generated brands JSON had 246,068 rows. Its name, manufacturer, and pack-size row counts matched the active source rows, and 7,905 discontinued rows were excluded. The 50 golden cases were hand-written against the supplied Jan Aushadhi CSV snapshot, with 40 catalogue codes and 10 no-exact-match cases. The Go command loaded all 50, and `go test ./...` passed. The Jan Aushadhi snapshot hash is recorded in `data/sources.json`. Its retrieval date was unavailable.
+
+2026-11-29 engine parser check. All 73 parser cases and `go test ./...` passed. The browser WASM build succeeded with VCS stamping disabled after the sandboxed Git ownership check failed.
+
+2026-11-29 catalogue parser audit. Converted the supplied 2,453-row Jan Aushadhi CSV into temporary JSON and checked every name. Reviewed failures and added cases for percentage strengths, compact concentration denominators, million IU, and labels that should still be rejected. Coverage increased from 1,400 of 2,453 (57.07%) to 1,546 of 2,453 (63.02%). Outside the Surgical & Medical Consumables group, 1,538 of 2,134 rows parsed (72.07%). The 90% target was unmet. All 86 parser cases passed, the full Go suite passed, and WASM rebuilt.
+
+2026-11-29 ingredient normalization check. All 31 embedded alias cases passed, including the abstention checks for clavulanate potassium labels with an unspecified strength basis. The normalization tests also covered exact mass conversion, concentration denominators, key ordering, and missing fields. The full Go suite passed, the browser WASM rebuilt, and the engine tests ran successfully as WASM under Node.
+
 ## Links
+
+- [Parser tests](../../data/scripts/test_parse_janaushadhi.py)
+- [Golden cases](../../testdata/golden_matches.csv)
 
 ## Screenshots

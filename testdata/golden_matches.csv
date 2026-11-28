@@ -1,0 +1,51 @@
+brand,expected_drug_code,notes
+Dolo 650 Tablet,511,Paracetamol 650 mg tablet
+Dolo 500 Tablet,23,Paracetamol 500 mg tablet
+Crocin Pain Relief Tablet,2128,Paracetamol 650 mg and caffeine 50 mg tablet
+Amlong Tablet,264,Amlodipine 5 mg tablet
+Amlong 2.5 Tablet,2490,Amlodipine 2.5 mg tablet
+Amlong 10 Tablet,2050,Amlodipine 10 mg tablet
+Stamlo Beta Tablet,263,Amlodipine 5 mg and atenolol 50 mg tablet
+Stamlo D Tablet,446,Amlodipine 5 mg and hydrochlorothiazide 12.5 mg tablet
+Amaryl 1mg Tablet,137,Glimepiride 1 mg tablet
+Amaryl 2mg Tablet,138,Glimepiride 2 mg tablet
+Glyciphage Tablet,145,Metformin 500 mg tablet
+Glyciphage 250 Tablet,2706,Metformin 250 mg tablet
+Aztor 10 Tablet,266,Atorvastatin 10 mg tablet
+Aztor 20 Tablet,267,Atorvastatin 20 mg tablet
+Aztor 40 Tablet,456,Atorvastatin 40 mg tablet
+Aztor 80 Tablet,2148,Atorvastatin 80 mg tablet
+Rosuvas 10 Tablet,759,Rosuvastatin 10 mg tablet
+Rosuvas 20 Tablet,418,Rosuvastatin 20 mg tablet
+Rosuvas 40 Tablet,1784,Rosuvastatin 40 mg tablet
+Rozavel 5 Tablet,1044,Rosuvastatin 5 mg tablet
+Losar 25 Tablet,288,Losartan 25 mg tablet
+Losar 50 Tablet,289,Losartan 50 mg tablet
+Telma 20 Tablet,299,Telmisartan 20 mg tablet
+Telma 40 Tablet,300,Telmisartan 40 mg tablet
+Tenormin 25 Tablet,793,Atenolol 25 mg tablet
+Tenormin 50 Tablet,265,Atenolol 50 mg tablet
+Concor COR 2.5 Tablet,1531,Bisoprolol 2.5 mg tablet
+Concor 5 Tablet,423,Bisoprolol 5 mg tablet
+Envas 5 Tablet,275,Enalapril 5 mg tablet
+Envas 2.5 Tablet,2163,Enalapril 2.5 mg tablet
+Cardace 2.5 Tablet,293,Ramipril 2.5 mg tablet
+Cardace 5 Tablet,294,Ramipril 5 mg tablet
+Azithral 500 Tablet,72,Azithromycin 500 mg tablet
+Azimax 250 Tablet,18,Azithromycin 250 mg tablet
+Cefix 100 Tablet,54,Cefixime 100 mg tablet
+Zifi 200 Tablet,55,Cefixime 200 mg tablet
+Levoflox 250 Tablet,95,Levofloxacin 250 mg tablet
+Levoflox 500 Tablet,96,Levofloxacin 500 mg tablet
+Flagyl 200 Tablet,201,Metronidazole 200 mg tablet
+Flagyl 400 Tablet,202,Metronidazole 400 mg tablet
+Losar 100mg Tablet,,No single-ingredient losartan 100 mg tablet in PMBI snapshot
+Tenormin 100 Tablet,,No single-ingredient atenolol 100 mg tablet in PMBI snapshot
+Concor COR 1.25 Tablet,,No single-ingredient bisoprolol 1.25 mg tablet in PMBI snapshot
+Envas 10 Tablet,,PMBI code 444 adds hydrochlorothiazide to enalapril 10 mg
+Cefix 400mg Tablet,,PMBI code 1991 adds moxifloxacin to cefixime 400 mg
+Levoflox 750 Tablet,,No levofloxacin 750 mg tablet in PMBI snapshot
+Flagyl ER Tablet,,No metronidazole 600 mg extended-release tablet in PMBI snapshot
+Brufen 600 Tablet,,No ibuprofen 600 mg tablet in PMBI snapshot
+Naprosyn SR Tablet,,No naproxen 750 mg sustained-release tablet in PMBI snapshot
+Lonazep 0.25 Tablet,,PMBI code 1931 is mouth-dissolving

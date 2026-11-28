@@ -1,0 +1,18 @@
+{
+  "janaushadhi": {
+    "publisher": "Pharmaceuticals & Medical Devices Bureau of India (PMBI)",
+    "source_url": "https://janaushadhi.gov.in/product-portfolio/product-view-list",
+    "download_date": null,
+    "local_csv_sha256": "cd02e3201b431ac25d0c7e328e63410514f485c0f2b5339e48e9d5f75fb5c68f",
+    "redistribution_permissions": "unverified",
+    "mrp_unit": "paise"
+  },
+  "brands": {
+    "publisher": "Shudhanshu Singh",
+    "source_url": "https://www.kaggle.com/datasets/shudhanshusingh/az-medicine-dataset-of-india",
+    "download_url": "https://www.kaggle.com/api/v1/datasets/download/shudhanshusingh/az-medicine-dataset-of-india",
+    "download_date": "2026-11-28",
+    "redistribution_permissions": "unverified",
+    "price_unit": "paise"
+  }
+}
