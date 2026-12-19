@@ -12,7 +12,7 @@ test:
 	go test ./...
 
 accuracy:
-	@echo "Accuracy evaluation is pending. See docs/accuracy-report.md."
+	go run ./cmd/accuracy
 
 build-cli:
 	go build -o build/genericmatch$(CLI_EXT) ./cmd/genericmatch

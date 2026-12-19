@@ -1,0 +1,4 @@
+brand,expected_drug_code,notes
+Example 20 Tablet,1,Identical formulation with a different pack size
+Example 40 Tablet,,Different strength
+Example 20 Tablet SR,,Different release type

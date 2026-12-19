@@ -24,6 +24,7 @@ type Product struct {
 	Form        string
 	Release     string
 	PackSize    int
+	PricePaise  *int64 // Pack price, when available.
 }
 
 const number = `[0-9]+(?:\.[0-9]+)?`

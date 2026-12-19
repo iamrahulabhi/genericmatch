@@ -6,6 +6,8 @@ Suggested evidence — Executed tests, golden set results, and observed failure 
 
 ## Prompts
 
+> CI is green on GitHub; deliberately break one golden row in a test PR and confirm CI fails
+
 ## Model
 
 ## Codex feature
@@ -22,9 +24,22 @@ Suggested evidence — Executed tests, golden set results, and observed failure 
 
 2026-11-29 ingredient normalization check. All 31 embedded alias cases passed, including the abstention checks for clavulanate potassium labels with an unspecified strength basis. The normalization tests also covered exact mass conversion, concentration denominators, key ordering, and missing fields. The full Go suite passed, the browser WASM rebuilt, and the engine tests ran successfully as WASM under Node.
 
+2026-12-19 exact matching check. The full Go suite passed. Running `go test ./engine -run '^TestExactMatchProperty$' -count=10` passed 5,000 generated cases across ten runs. The WASM build succeeded with local VCS stamping disabled. The 50 golden cases produced 46 correct, four missed, zero wrong, and zero unsafe matches. The four misses were traced to salt-specific names in the generic catalogue and corresponding names without a salt in the brand composition.
+
+2026-12-19 CLI and CI check. The full Go suite and all ten Python tests passed locally. The accuracy command recorded three correct decisions with the synthetic CI fixtures. On the local 50-case dataset it reported 46 correct, four missed, zero wrong, and zero unsafe. A CLI smoke run returned an exact match for Dolo 650 Tablet and abstained for the two abbreviated queries. The GitHub workflow itself has yet to run.
+
+2026-12-19 strict CI fixture check. The unmodified fixture produced three correct decisions. Changing the expected code for Example 20 Tablet from 1 to 2 in a temporary copy produced one wrong result and exit status 1. The local CLI also printed the pharmacist message for an unknown brand.
+
+The feature pull request passed GitHub Actions. A separate draft pull request changed exactly one expected code and failed at the exact matching step.
+
 ## Links
 
 - [Parser tests](../../data/scripts/test_parse_janaushadhi.py)
 - [Golden cases](../../testdata/golden_matches.csv)
+- [December 19 exact matching results](../accuracy-report.md)
+- [Passing feature pull request run](https://github.com/iamrahulabhi/genericmatch/actions/runs/50505909158)
+- [Failing test pull request run](https://github.com/iamrahulabhi/genericmatch/actions/runs/50505912651)
 
 ## Screenshots
+
+Screenshot capture was unavailable. The linked GitHub Actions runs record the observed pass and failure.
