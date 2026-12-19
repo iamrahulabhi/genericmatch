@@ -7,6 +7,7 @@ declare global {
     genericmatch: {
       load(indexJSON: string): string
       match(brandName: string): string
+      search(query: string, limit: number): string
     }
   }
 }
