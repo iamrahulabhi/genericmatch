@@ -1,0 +1,5 @@
+[
+  {"name":"Example 20 Tablet","composition":"Example ingredient (20mg)","pack_size_label":"strip of 15 tablets","price":2000},
+  {"name":"Example 40 Tablet","composition":"Example ingredient (40mg)","pack_size_label":"strip of 15 tablets","price":2500},
+  {"name":"Example 20 Tablet SR","composition":"Example ingredient (20mg)","pack_size_label":"strip of 15 tablet sr","price":2500}
+]

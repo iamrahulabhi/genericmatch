@@ -98,21 +98,21 @@ func TestCatalogueKey(t *testing.T) {
 		p    Product
 		want string
 	}{
-		{"sorted combination", Product{[]Ingredient{clavulanic, amoxicillin}, " Tablet ", " Plain ", 10}, "amoxicillin:500mg+clavulanic_acid:125mg|tablet|plain"},
-		{"order and pack size independent", Product{[]Ingredient{amoxicillin, clavulanic}, "tablet", "plain", 15}, "amoxicillin:500mg+clavulanic_acid:125mg|tablet|plain"},
-		{"release in key", Product{[]Ingredient{amoxicillin}, "capsule", "ER", 0}, "amoxicillin:500mg|capsule|er"},
-		{"canonical name prefix", Product{[]Ingredient{{"Example-A", 1, "mg"}, {"Example", 2, "mg"}}, "tablet", "plain", 0}, "example:2mg+example-a:1mg|tablet|plain"},
-		{"concentration in key", Product{[]Ingredient{{"Example", 24, "mg/ml"}}, "syrup", "plain", 0}, "example:24mg/ml|syrup|plain"},
-		{"different concentration denominator retained", Product{[]Ingredient{{"Example", 120, "mg/5ml"}}, "syrup", "plain", 0}, "example:120mg/5ml|syrup|plain"},
+		{"sorted combination", Product{[]Ingredient{clavulanic, amoxicillin}, " Tablet ", " Plain ", 10, nil}, "amoxicillin:500mg+clavulanic_acid:125mg|tablet|plain"},
+		{"order and pack size independent", Product{[]Ingredient{amoxicillin, clavulanic}, "tablet", "plain", 15, nil}, "amoxicillin:500mg+clavulanic_acid:125mg|tablet|plain"},
+		{"release in key", Product{[]Ingredient{amoxicillin}, "capsule", "ER", 0, nil}, "amoxicillin:500mg|capsule|er"},
+		{"canonical name prefix", Product{[]Ingredient{{"Example-A", 1, "mg"}, {"Example", 2, "mg"}}, "tablet", "plain", 0, nil}, "example:2mg+example-a:1mg|tablet|plain"},
+		{"concentration in key", Product{[]Ingredient{{"Example", 24, "mg/ml"}}, "syrup", "plain", 0, nil}, "example:24mg/ml|syrup|plain"},
+		{"different concentration denominator retained", Product{[]Ingredient{{"Example", 120, "mg/5ml"}}, "syrup", "plain", 0, nil}, "example:120mg/5ml|syrup|plain"},
 		{"missing ingredients", Product{Form: "tablet", Release: "plain"}, ""},
 		{"missing form", Product{Ingredients: []Ingredient{amoxicillin}, Release: "plain"}, ""},
-		{"generic other form", Product{[]Ingredient{amoxicillin}, "other", "plain", 0}, ""},
+		{"generic other form", Product{[]Ingredient{amoxicillin}, "other", "plain", 0, nil}, ""},
 		{"missing release", Product{Ingredients: []Ingredient{amoxicillin}, Form: "tablet"}, ""},
-		{"unknown release", Product{[]Ingredient{amoxicillin}, "tablet", "delayed", 0}, ""},
-		{"canonical ingredient repeats", Product{[]Ingredient{amoxicillin, {"Amoxicillin", 500, "mg"}}, "tablet", "plain", 0}, ""},
-		{"name containing key delimiter", Product{[]Ingredient{{"Example+other", 1, "mg"}}, "tablet", "plain", 0}, ""},
-		{"name missing", Product{[]Ingredient{{"", 1, "mg"}}, "tablet", "plain", 0}, ""},
-		{"missing strength", Product{[]Ingredient{{"Example", 0, "mg"}}, "tablet", "plain", 0}, ""},
+		{"unknown release", Product{[]Ingredient{amoxicillin}, "tablet", "delayed", 0, nil}, ""},
+		{"canonical ingredient repeats", Product{[]Ingredient{amoxicillin, {"Amoxicillin", 500, "mg"}}, "tablet", "plain", 0, nil}, ""},
+		{"name containing key delimiter", Product{[]Ingredient{{"Example+other", 1, "mg"}}, "tablet", "plain", 0, nil}, ""},
+		{"name missing", Product{[]Ingredient{{"", 1, "mg"}}, "tablet", "plain", 0, nil}, ""},
+		{"missing strength", Product{[]Ingredient{{"Example", 0, "mg"}}, "tablet", "plain", 0, nil}, ""},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {

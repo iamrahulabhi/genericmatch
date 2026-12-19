@@ -73,12 +73,3 @@ func readGolden(input io.Reader) ([]goldenMatch, error) {
 	}
 	return matches, nil
 }
-
-func main() {
-	matches, err := loadGolden(goldenPath)
-	if err != nil {
-		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
-	}
-	fmt.Printf("Loaded %d golden match cases\n", len(matches))
-}
