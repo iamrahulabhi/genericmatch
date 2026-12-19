@@ -6,8 +6,10 @@ __pycache__/
 node_modules/
 web/dist/
 web/public/*.wasm
+web/public/*.wasm.gz
 web/public/wasm_exec.js
 /web/public/index.json
+/web/public/index.json.gz
 /data/processed/index.json
 data/raw/
 coverage.out

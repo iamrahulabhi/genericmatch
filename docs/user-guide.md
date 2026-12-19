@@ -25,4 +25,4 @@ go run ./cmd/buildindex
 make build-wasm
 ```
 
-If the Jan Aushadhi JSON is stored elsewhere, pass its path with `-generics`. The build places `engine.wasm`, `wasm_exec.js`, and the generated index in `web/public/`. **Start web app** opens the demo page, which logs the Augmentin 625 match to the browser console. The browser loads the catalogue and runs lookups locally.
+If the Jan Aushadhi JSON is stored elsewhere, pass its path with `-generics`. The build places `engine.wasm`, `wasm_exec.js`, and the compressed engine and index in `web/public/`. **Start web app** opens the demo page, which logs the Augmentin 625 match to the browser console. The page downloads the gzip files and decompresses them locally.

@@ -34,6 +34,8 @@ The feature pull request passed GitHub Actions. A separate draft pull request ch
 
 2026-12-19 browser WASM check. The full Go suite passed. The combined index was built from the local brand JSON and the CSV-derived Jan Aushadhi JSON. The WASM build copied the index and the Go SDK runtime into `web/public/`. A Node smoke run loaded the real index through `genericmatch.load`, returned code 39 and 12,700 paise of estimated savings for Augmentin 625, and abstained for an unknown name. It also checked the response before loading and after a malformed reload.
 
+2026-12-19 browser transfer check. The browser build serves a 4,163,337-byte gzip index and a 1,178,634-byte gzip WASM file. The uncompressed index is 33,574,084 bytes. Three cold Node runs of the production JavaScript bundle with a minimal DOM shim, simulated shared 25 Mbps throughput, and 50 ms response delay made WASM callable in 872–919 ms. The first catalogue match took 6.0–6.3 seconds. Each console result agreed with the CLI on the Augmentin brand, composition, generic name, code, prices, and savings. The browser host was unavailable for a native browser measurement.
+
 ## Links
 
 - [Parser tests](../../data/scripts/test_parse_janaushadhi.py)
