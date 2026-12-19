@@ -30,12 +30,16 @@ Suggested evidence — Executed tests, golden set results, and observed failure 
 
 2026-12-19 strict CI fixture check. The unmodified fixture produced three correct decisions. Changing the expected code for Example 20 Tablet from 1 to 2 in a temporary copy produced one wrong result and exit status 1. The local CLI also printed the pharmacist message for an unknown brand.
 
+The feature pull request passed GitHub Actions. A separate draft pull request changed exactly one expected code and failed at the exact matching step.
+
 ## Links
 
 - [Parser tests](../../data/scripts/test_parse_janaushadhi.py)
 - [Golden cases](../../testdata/golden_matches.csv)
 - [December 19 exact matching results](../accuracy-report.md)
+- [Passing feature pull request run](https://github.com/iamrahulabhi/genericmatch/actions/runs/50505909158)
+- [Failing test pull request run](https://github.com/iamrahulabhi/genericmatch/actions/runs/50505912651)
 
 ## Screenshots
 
-GitHub Actions screenshots are pending.
+Screenshot capture was unavailable. The linked GitHub Actions runs record the observed pass and failure.

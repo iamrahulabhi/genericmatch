@@ -20,6 +20,8 @@ The CLI matched Augmentin 625 Duo to PMBI code 39 and estimated 12,700 paise in 
 
 ## Links
 
+- [Exact catalogue matching and CLI pull request](https://github.com/iamrahulabhi/genericmatch/pull/1)
+
 ## Screenshots
 
 A screenshot of the local build is unavailable.
