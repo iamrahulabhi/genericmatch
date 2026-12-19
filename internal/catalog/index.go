@@ -5,6 +5,8 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"strings"
+	"sync"
 
 	"genericmatch/engine"
 )
@@ -48,9 +50,26 @@ func BuildIndex(out io.Writer, brands, generics, sources io.Reader) error {
 
 // BrowserIndex holds the locally loaded catalogue and its exact-match index.
 type BrowserIndex struct {
-	brands  map[string][]BrandRow
-	matcher *engine.Matcher
-	sources map[string]PriceSource
+	brands     map[string][]BrandRow
+	matcher    *engine.Matcher
+	sources    map[string]PriceSource
+	searchOnce sync.Once
+	search     *engine.SearchIndex
+}
+
+// Search suggests catalogue names. The search index is built on first use.
+func (index *BrowserIndex) Search(query string, limit int) []engine.Hit {
+	if limit <= 0 || strings.TrimSpace(query) == "" {
+		return []engine.Hit{}
+	}
+	index.searchOnce.Do(func() {
+		names := make([]string, 0, len(index.brands))
+		for _, rows := range index.brands {
+			names = append(names, rows[0].Name)
+		}
+		index.search = engine.NewSearchIndex(names)
+	})
+	return index.search.Search(query, limit)
 }
 
 // LoadIndex constructs an index from the combined browser JSON.

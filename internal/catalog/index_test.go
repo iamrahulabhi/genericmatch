@@ -25,6 +25,10 @@ func TestBrowserIndex(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	hits := index.Search("augmntin 625", 3)
+	if len(hits) != 1 || hits[0].Name != "Augmentin 625 Duo Tablet" || index.Match("augmntin 625").Matched {
+		t.Fatalf("search should suggest a brand without matching the mistyped input: %v", hits)
+	}
 	tests := []struct{ name, code string }{
 		{"Augmentin 625", "39"}, {"augmentin 625 duo tablet", "39"}, {"Augmentin 62", ""}, {"Example Tablet", ""},
 	}
