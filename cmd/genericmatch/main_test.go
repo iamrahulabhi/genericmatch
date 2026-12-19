@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"genericmatch/engine"
+	"genericmatch/internal/catalog"
 )
 
 func TestCLI(t *testing.T) {
@@ -64,7 +65,7 @@ func TestSavingsPerPack(t *testing.T) {
 				GenericPackLabel: test.genericPack, BrandPricePaise: &price, GenericPricePaise: test.genericPrice,
 				GenericProduct: engine.Product{PackSize: test.parsedCount},
 			}
-			got, ok := savingsPerPack(engine.Product{Form: test.form, PackSize: test.brandCount}, match)
+			got, ok := engine.SavingsPerPack(engine.Product{Form: test.form, PackSize: test.brandCount}, match)
 			if got != test.want || ok != test.ok {
 				t.Fatalf("savings = %d, %t; want %d, %t", got, ok, test.want, test.ok)
 			}
@@ -79,7 +80,7 @@ func TestCatalogueName(t *testing.T) {
 		"Augmentin 62":  "Augmentin 62",
 		"Pan 40":        "Pan 40",
 	} {
-		if got := catalogueName(input); got != want {
+		if got := catalog.CatalogueName(input); got != want {
 			t.Errorf("catalogueName(%q) = %q, want %q", input, got, want)
 		}
 	}

@@ -3,18 +3,47 @@
 package main
 
 import (
-	"fmt"
+	"encoding/json"
+	"strings"
 	"syscall/js"
 
-	"genericmatch/engine"
+	"genericmatch/internal/catalog"
 )
 
 func main() {
-	difference, err := engine.PackPriceDifference(12000, 8000)
-	output := js.Global().Get("document").Call("getElementById", "result")
+	var index *catalog.BrowserIndex
+	load := js.FuncOf(func(_ js.Value, args []js.Value) any {
+		if len(args) != 1 || args[0].Type() != js.TypeString {
+			return errorJSON("load expects an index JSON string")
+		}
+		loaded, err := catalog.LoadIndex(strings.NewReader(args[0].String()))
+		if err != nil {
+			return errorJSON(err.Error())
+		}
+		index = loaded
+		return `{"ok":true}`
+	})
+	match := js.FuncOf(func(_ js.Value, args []js.Value) any {
+		if len(args) != 1 || args[0].Type() != js.TypeString {
+			return errorJSON("match expects a brand name")
+		}
+		if index == nil {
+			return errorJSON("load a catalogue index before matching")
+		}
+		return toJSON(index.Match(args[0].String()))
+	})
+	js.Global().Set("genericmatch", map[string]any{"load": load, "match": match})
+	select {}
+}
+
+func errorJSON(message string) string {
+	return toJSON(map[string]string{"error": message})
+}
+
+func toJSON(value any) string {
+	result, err := json.Marshal(value)
 	if err != nil {
-		output.Set("textContent", err.Error())
-		return
+		return `{"error":"could not encode result"}`
 	}
-	output.Set("textContent", fmt.Sprintf("Example pack price difference: ₹%d", difference/100))
+	return string(result)
 }

@@ -11,7 +11,7 @@ import (
 	"genericmatch/engine"
 )
 
-type brandRow struct {
+type BrandRow struct {
 	Name        string `json:"name"`
 	Composition string `json:"composition"`
 	Pack        string `json:"pack_size_label"`
@@ -21,7 +21,7 @@ type brandRow struct {
 var packLabel = regexp.MustCompile(`(?i)^(?:strip|bottle|packet|pack|box|blister|vial|ampoule|tube) of ([1-9][0-9]*)(?:\s*(ml|gm|g)\b)? (.+)$`)
 var nameDosage = regexp.MustCompile(`(?i)\b(?:tablets?|capsules?|syrups?|suspensions?|injections?|creams?|drops?|sr|er|mr|cr|pr|xr|xl|dr|ec|dt|md|odt|delayed|prolonged|extended|sustained|modified|controlled|enteric|gastro|dispersible|chewable|mouth|orally|effervescent|dry|eye|ear|nasal)\b.*$`)
 
-func parseBrand(row brandRow) (engine.Product, error) {
+func parseBrand(row BrandRow) (engine.Product, error) {
 	pack := packLabel.FindStringSubmatch(strings.Join(strings.Fields(row.Pack), " "))
 	dosage := nameDosage.FindString(row.Name)
 	if pack == nil || dosage == "" {
@@ -63,7 +63,7 @@ func LoadBrands(input io.Reader, names []string) (map[string]Brand, error) {
 	}
 	seen := make(map[string]bool, len(selected))
 	for decoder.More() {
-		var row brandRow
+		var row BrandRow
 		if err := decoder.Decode(&row); err != nil {
 			return nil, err
 		}
@@ -72,19 +72,7 @@ func LoadBrands(input io.Reader, names []string) (map[string]Brand, error) {
 		if !wanted {
 			continue
 		}
-		product, err := parseBrand(row)
-		brand := Brand{Name: row.Name, Composition: row.Composition, Pack: row.Pack, Product: product}
-		switch {
-		case seen[name] && (previous.Issue != "" || err != nil || engine.Key(previous.Product) != engine.Key(product)):
-			selected[name] = Brand{Name: previous.Name, Issue: "ambiguous brand catalogue entries"}
-		case seen[name]:
-			// All observed rows have the same formulation. Keep the first pack.
-		case err != nil:
-			brand.Issue = err.Error()
-			selected[name] = brand
-		default:
-			selected[name] = brand
-		}
+		selected[name] = selectBrand(previous, row, seen[name])
 		seen[name] = true
 	}
 	if _, err := decoder.Token(); err != nil {
@@ -98,4 +86,28 @@ func LoadBrands(input io.Reader, names []string) (map[string]Brand, error) {
 
 func BrandName(value string) string {
 	return strings.ToLower(value)
+}
+
+// CatalogueName resolves the explicit shorthand shared by the CLI and browser.
+func CatalogueName(name string) string {
+	if strings.EqualFold(name, "Augmentin 625") {
+		return "Augmentin 625 Duo Tablet"
+	}
+	return name
+}
+
+func selectBrand(previous Brand, row BrandRow, seen bool) Brand {
+	product, err := parseBrand(row)
+	if seen {
+		if previous.Issue != "" || err != nil || engine.Key(previous.Product) != engine.Key(product) {
+			return Brand{Name: previous.Name, Issue: "ambiguous brand catalogue entries"}
+		}
+		// Keep the first pack when duplicate rows agree on formulation.
+		return previous
+	}
+	brand := Brand{Name: row.Name, Composition: row.Composition, Pack: row.Pack, Product: product}
+	if err != nil {
+		brand.Issue = err.Error()
+	}
+	return brand
 }

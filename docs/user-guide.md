@@ -18,4 +18,11 @@ go run ./cmd/genericmatch -brand-paise 9000 -generic-paise 10000
 
 The expected difference is −1000 paise. In this example, the second pack costs ₹10 more.
 
-**Start web app** opens a development server for the fixed ₹120 and ₹80 example. The search, prescription, and store-location workflows are listed in the [project plan](project-plan.md).
+Build the browser index from the processed catalogues, then build WASM.
+
+```text
+go run ./cmd/buildindex
+make build-wasm
+```
+
+If the Jan Aushadhi JSON is stored elsewhere, pass its path with `-generics`. The build places `engine.wasm`, `wasm_exec.js`, and the generated index in `web/public/`. **Start web app** opens the demo page, which logs the Augmentin 625 match to the browser console. The browser loads the catalogue and runs lookups locally.

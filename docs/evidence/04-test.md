@@ -32,6 +32,8 @@ Suggested evidence — Executed tests, golden set results, and observed failure 
 
 The feature pull request passed GitHub Actions. A separate draft pull request changed exactly one expected code and failed at the exact matching step.
 
+2026-12-19 browser WASM check. The full Go suite passed. The combined index was built from the local brand JSON and the CSV-derived Jan Aushadhi JSON. The WASM build copied the index and the Go SDK runtime into `web/public/`. A Node smoke run loaded the real index through `genericmatch.load`, returned code 39 and 12,700 paise of estimated savings for Augmentin 625, and abstained for an unknown name. It also checked the response before loading and after a malformed reload.
+
 ## Links
 
 - [Parser tests](../../data/scripts/test_parse_janaushadhi.py)

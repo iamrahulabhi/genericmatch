@@ -7,6 +7,8 @@ node_modules/
 web/dist/
 web/public/*.wasm
 web/public/wasm_exec.js
+/web/public/index.json
+/data/processed/index.json
 data/raw/
 coverage.out
 __debug_bin*

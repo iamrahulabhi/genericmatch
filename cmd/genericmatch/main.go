@@ -6,23 +6,13 @@ import (
 	"flag"
 	"fmt"
 	"io"
-	"math/big"
 	"os"
-	"regexp"
-	"strconv"
-	"strings"
 
 	"genericmatch/engine"
 	"genericmatch/internal/catalog"
 )
 
 const noMatch = "No exact generic, ask your pharmacist"
-
-type priceSource struct {
-	Publisher    string `json:"publisher"`
-	URL          string `json:"source_url"`
-	DownloadDate string `json:"download_date"`
-}
 
 func main() {
 	if err := run(os.Args[1:], os.Stdout, os.Stderr); err != nil && !errors.Is(err, flag.ErrHelp) {
@@ -63,7 +53,7 @@ func run(args []string, out, diagnostics io.Writer) error {
 	defer brandInput.Close()
 	catalogueNames := make([]string, len(names))
 	for i, name := range names {
-		catalogueNames[i] = catalogueName(name)
+		catalogueNames[i] = catalog.CatalogueName(name)
 	}
 	brands, err := catalog.LoadBrands(brandInput, catalogueNames)
 	if err != nil {
@@ -82,7 +72,7 @@ func run(args []string, out, diagnostics io.Writer) error {
 	if err != nil {
 		return err
 	}
-	var sources map[string]priceSource
+	var sources map[string]catalog.PriceSource
 	if err := json.Unmarshal(sourcesJSON, &sources); err != nil {
 		return fmt.Errorf("read price sources: %w", err)
 	}
@@ -95,14 +85,7 @@ func run(args []string, out, diagnostics io.Writer) error {
 	return nil
 }
 
-func catalogueName(name string) string {
-	if strings.EqualFold(name, "Augmentin 625") {
-		return "Augmentin 625 Duo Tablet"
-	}
-	return name
-}
-
-func printBrand(out io.Writer, name string, brand catalog.Brand, matcher *engine.Matcher, sources map[string]priceSource) {
+func printBrand(out io.Writer, name string, brand catalog.Brand, matcher *engine.Matcher, sources map[string]catalog.PriceSource) {
 	if brand.Name != "" {
 		name = brand.Name
 	}
@@ -122,7 +105,7 @@ func printBrand(out io.Writer, name string, brand catalog.Brand, matcher *engine
 	}
 	fmt.Fprintf(out, "Generic: %s\nDrug code: %s\n", match.Generic, match.DrugCode)
 	printPrice(out, "Generic pack price", match.GenericPackLabel, match.GenericPricePaise, sources["janaushadhi"])
-	savings, ok := savingsPerPack(brand.Product, match)
+	savings, ok := engine.SavingsPerPack(brand.Product, match)
 	if !ok {
 		fmt.Fprintln(out, "Savings per brand pack: unavailable (comparable quantities and prices required)")
 		return
@@ -130,7 +113,7 @@ func printBrand(out io.Writer, name string, brand catalog.Brand, matcher *engine
 	fmt.Fprintf(out, "Estimated savings per brand pack (%d units): %d paise\n", brand.Product.PackSize, savings)
 }
 
-func printPrice(out io.Writer, label, pack string, price *int64, source priceSource) {
+func printPrice(out io.Writer, label, pack string, price *int64, source catalog.PriceSource) {
 	if price == nil || *price <= 0 {
 		fmt.Fprintf(out, "%s: unavailable\n", label)
 		return
@@ -147,31 +130,4 @@ func printPrice(out io.Writer, label, pack string, price *int64, source priceSou
 		date = "unavailable"
 	}
 	fmt.Fprintf(out, "%s: %d paise (%s, %s, retrieval date %s)\n", label, *price, pack, publisher, date)
-}
-
-var genericCount = regexp.MustCompile(`^([1-9][0-9]*)(?:['’]s|['’])?$`)
-
-func savingsPerPack(brand engine.Product, match engine.Result) (int64, bool) {
-	if brand.Form != "tablet" && brand.Form != "capsule" ||
-		brand.PackSize <= 0 || match.BrandPricePaise == nil || match.GenericPricePaise == nil ||
-		*match.BrandPricePaise <= 0 || *match.GenericPricePaise <= 0 {
-		return 0, false
-	}
-	pack := genericCount.FindStringSubmatch(strings.TrimSpace(match.GenericPackLabel))
-	if pack == nil {
-		return 0, false
-	}
-	count, err := strconv.ParseInt(pack[1], 10, 64)
-	if err != nil || match.GenericProduct.PackSize != 0 && int64(match.GenericProduct.PackSize) != count {
-		return 0, false
-	}
-	// Scale the generic pack price to the brand pack quantity and round once.
-	price := new(big.Rat).SetInt64(*match.GenericPricePaise)
-	price.Mul(price, big.NewRat(int64(brand.PackSize), count))
-	comparable, err := strconv.ParseInt(price.FloatString(0), 10, 64)
-	if err != nil {
-		return 0, false
-	}
-	savings, err := engine.PackPriceDifference(*match.BrandPricePaise, comparable)
-	return savings, err == nil
 }

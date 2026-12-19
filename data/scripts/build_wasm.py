@@ -15,7 +15,10 @@ for relative in ("lib/wasm/wasm_exec.js", "misc/wasm/wasm_exec.js"):
 else:
     raise SystemExit("Could not find wasm_exec.js in the installed Go SDK.")
 subprocess.run(
-    ["go", "build", "-o", str(OUT / "genericmatch.wasm"), "./wasm"],
+    ["go", "build", "-o", str(OUT / "engine.wasm"), "./wasm"],
     cwd=ROOT, env={**os.environ, "GOOS": "js", "GOARCH": "wasm"}, check=True,
 )
 shutil.copyfile(runtime, OUT / "wasm_exec.js")
+index = ROOT / "data" / "processed" / "index.json"
+if index.is_file():
+    shutil.copyfile(index, OUT / "index.json")
