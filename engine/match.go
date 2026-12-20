@@ -8,7 +8,8 @@ import (
 	"strings"
 )
 
-type catalogueRow struct {
+// CatalogueRow contains the fields used to index a Jan Aushadhi listing.
+type CatalogueRow struct {
 	DrugCode string `json:"drug_code"`
 	Name     string `json:"generic_name"`
 	UnitSize string `json:"unit_size"`
@@ -35,7 +36,7 @@ type Matcher struct {
 // NewMatcher loads janaushadhi.json. Rows without a complete key or drug
 // code are omitted. If several rows share a key, the first listed row wins.
 func NewMatcher(input io.Reader) (*Matcher, error) {
-	var rows []catalogueRow
+	var rows []CatalogueRow
 	decoder := json.NewDecoder(input)
 	if err := decoder.Decode(&rows); err != nil {
 		return nil, fmt.Errorf("read Jan Aushadhi catalogue: %w", err)
@@ -46,6 +47,11 @@ func NewMatcher(input io.Reader) (*Matcher, error) {
 	if _, err := decoder.Token(); err != io.EOF {
 		return nil, fmt.Errorf("unexpected content after Jan Aushadhi catalogue")
 	}
+	return NewMatcherFromRows(rows)
+}
+
+// NewMatcherFromRows indexes listings that were decoded as part of a larger dataset.
+func NewMatcherFromRows(rows []CatalogueRow) (*Matcher, error) {
 	matcher := &Matcher{byKey: make(map[string]Result)}
 	for _, row := range rows {
 		if row.MRP != nil && *row.MRP < 0 {

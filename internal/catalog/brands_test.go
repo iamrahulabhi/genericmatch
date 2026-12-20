@@ -18,7 +18,7 @@ func TestParseBrand(t *testing.T) {
 	}
 	for _, test := range tests {
 		t.Run(test.name+"/"+test.pack, func(t *testing.T) {
-			product, err := parseBrand(brandRow{Name: test.name, Pack: test.pack, Composition: "Item (20mg)"})
+			product, err := parseBrand(BrandRow{Name: test.name, Pack: test.pack, Composition: "Item (20mg)"})
 			if (err != nil) != (test.key == "") || engine.Key(product) != test.key {
 				t.Fatalf("key = %q, error = %v; want %q", engine.Key(product), err, test.key)
 			}
@@ -57,7 +57,7 @@ func TestMeasuredBrandPacks(t *testing.T) {
 		{"Example Cream", "tube of 20gm Cream", "Item (1% w/w)", "item:1%w/w|cream|plain"},
 	}
 	for _, test := range tests {
-		product, err := parseBrand(brandRow{Name: test.name, Pack: test.pack, Composition: test.composition})
+		product, err := parseBrand(BrandRow{Name: test.name, Pack: test.pack, Composition: test.composition})
 		if err != nil || engine.Key(product) != test.key || product.PackSize != 0 {
 			t.Errorf("parse %q = %#v, %v", test.pack, product, err)
 		}

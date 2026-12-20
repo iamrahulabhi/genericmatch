@@ -1,0 +1,55 @@
+package catalog
+
+import (
+	"bytes"
+	"strings"
+	"testing"
+)
+
+func TestBrowserIndex(t *testing.T) {
+	brands := `[
+		{"name":"Augmentin 625 Duo Tablet","composition":"Amoxycillin (500mg) + Clavulanic Acid (125mg)","pack_size_label":"strip of 10 tablets","price":22342,"manufacturer":"omit this field"},
+		{"name":"Example Tablet","composition":"Amoxycillin (500mg) + Clavulanic Acid (125mg)","pack_size_label":"strip of 10 tablets"},
+		{"name":"Example Tablet","composition":"Amoxycillin (250mg)","pack_size_label":"strip of 10 tablets"}
+	]`
+	generics := `[{"drug_code":"39","generic_name":"Amoxycillin 500mg and Potassium Clavulanate 125mg Tablets IP","unit_size":"6's","mrp":5785,"group":"omit this field"}]`
+	sources := `{"brands":{"publisher":"test publisher","download_date":"2020-01-01"},"janaushadhi":{"publisher":"test catalogue","download_date":null}}`
+	var out bytes.Buffer
+	if err := BuildIndex(&out, strings.NewReader(brands), strings.NewReader(generics), strings.NewReader(sources)); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(out.String(), "omit this field") {
+		t.Fatal("unused fields present in browser index")
+	}
+	index, err := LoadIndex(bytes.NewReader(out.Bytes()))
+	if err != nil {
+		t.Fatal(err)
+	}
+	tests := []struct{ name, code string }{
+		{"Augmentin 625", "39"}, {"augmentin 625 duo tablet", "39"}, {"Augmentin 62", ""}, {"Example Tablet", ""},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			got := index.Match(test.name)
+			if got.Matched != (test.code != "") || got.DrugCode != test.code || got.Reason == "" {
+				t.Fatalf("unexpected match result: %#v", got)
+			}
+			if got.Matched && (got.SavingsPaise == nil || *got.SavingsPaise != 12700 ||
+				got.BrandPriceSource == nil || got.BrandPriceSource.DownloadDate != "2020-01-01") {
+				t.Fatalf("missing or incorrect savings and provenance: %#v", got)
+			}
+		})
+	}
+}
+
+func TestLoadIndexRejectsInvalidInput(t *testing.T) {
+	for _, input := range []string{
+		`null`, `{`, `{"version":2,"brands":[],"generics":[]}`,
+		`{"version":1,"brands":[]}`, `{"version":1,"brands":[],"generics":[]} {}`,
+		`{"version":1,"brands":[],"generics":[{"drug_code":"1","mrp":-1}]}`,
+	} {
+		if _, err := LoadIndex(strings.NewReader(input)); err == nil {
+			t.Errorf("accepted %s", input)
+		}
+	}
+}
