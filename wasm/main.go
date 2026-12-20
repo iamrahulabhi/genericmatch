@@ -46,7 +46,24 @@ func main() {
 		}
 		return toJSON(index.Search(args[0].String(), int(limit)))
 	})
-	js.Global().Set("genericmatch", map[string]any{"load": load, "match": match, "search": search})
+	prescription := js.FuncOf(func(_ js.Value, args []js.Value) any {
+		if len(args) != 1 || args[0].Type() != js.TypeString {
+			return errorJSON("prescription expects a JSON array of medicines")
+		}
+		if index == nil {
+			return errorJSON("load a catalogue index before estimating costs")
+		}
+		var items []catalog.PrescriptionItem
+		if err := json.Unmarshal([]byte(args[0].String()), &items); err != nil || items == nil {
+			return errorJSON("invalid prescription items")
+		}
+		estimate, err := index.EstimatePrescription(items)
+		if err != nil {
+			return errorJSON(err.Error())
+		}
+		return toJSON(estimate)
+	})
+	js.Global().Set("genericmatch", map[string]any{"load": load, "match": match, "search": search, "prescription": prescription})
 	select {}
 }
 

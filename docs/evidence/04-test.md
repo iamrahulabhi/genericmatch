@@ -42,6 +42,8 @@ Web UI check. The Vite production build passed. A Node worker-thread and DOM har
 
 Result and request check. The production UI harness passed the matched and unmatched flows after the reason and safety line were moved into the shared result card. The worker harness observed only local requests for `engine.wasm.gz` and `index.json.gz`, with the local `wasm_exec.js` loaded as a module. The native browser host remained unavailable for a phone layout check or a DevTools capture.
 
+Prescription mode check. The Go suite passed with tests for packs of 10, 15 and 30, fractional daily quantities, rounding, negative savings, and incomplete price and formulation data. WASM rebuilt and the Vite build passed. The production-worker UI harness entered four synthetic rows separated by commas and a newline. Three rows had exact catalogue matches and two had daily tablet counts. The summary showed monthly savings of ₹456.21 and yearly savings of ₹5,550.56. The worker requested only local assets.
+
 ## Links
 
 - [Parser tests](../../data/scripts/test_parse_janaushadhi.py)

@@ -28,3 +28,5 @@ make build-wasm
 If the Jan Aushadhi JSON is stored elsewhere, pass its path with `-generics`. The build places `engine.wasm`, `wasm_exec.js`, and the compressed engine and index in `web/public/`. **Start web app** opens the catalogue search. The page downloads the gzip files and decompresses them locally.
 
 Type a brand name to see suggestions, then select the full catalogue name to check for an exact match. You can move through suggestions with the arrow keys and select with Enter. The page shows pack prices with their sources and retrieval dates where available. Search and matching run in a local worker.
+
+Open **Prescription mode** to enter one brand per line or a comma-separated list. Enter tablets per day for any row you want to include in the estimate. A blank daily count still allows an exact catalogue match to be counted. The cost totals include rows with an exact tablet match, known pack prices and quantities, and a positive daily count. Estimates use 30 days per month and 365 days per year.

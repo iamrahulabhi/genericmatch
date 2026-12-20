@@ -112,10 +112,7 @@ type BrowserMatch struct {
 
 func (index *BrowserIndex) Match(name string) BrowserMatch {
 	result := BrowserMatch{Brand: name, Reason: "No exact generic, ask your pharmacist"}
-	var brand Brand
-	for i, row := range index.brands[BrandName(CatalogueName(name))] {
-		brand = selectBrand(brand, row, i > 0)
-	}
+	brand := index.findBrand(name)
 	if brand.Name == "" || brand.Issue != "" {
 		return result
 	}
@@ -139,6 +136,14 @@ func (index *BrowserIndex) Match(name string) BrowserMatch {
 		result.SavingsPaise = &savings
 	}
 	return result
+}
+
+func (index *BrowserIndex) findBrand(name string) Brand {
+	var brand Brand
+	for i, row := range index.brands[BrandName(CatalogueName(name))] {
+		brand = selectBrand(brand, row, i > 0)
+	}
+	return brand
 }
 
 func decodeJSON(input io.Reader, value any) error {

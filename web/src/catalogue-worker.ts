@@ -1,9 +1,10 @@
-import type { Hit, MatchResult, Reply, Request } from './protocol'
+import type { Hit, MatchResult, PrescriptionEstimate, Reply, Request } from './protocol'
 
 type Engine = {
   load(indexJSON: string): string
   match(brandName: string): string
   search(query: string, limit: number): string
+  prescription(itemsJSON: string): string
 }
 
 const worker = globalThis as unknown as {
@@ -48,10 +49,11 @@ async function load(base: string) {
   worker.postMessage({ type: 'ready' })
 }
 
-function reportError(error: unknown, id?: number) {
+function reportError(error: unknown, id?: number, scope?: 'prescription') {
   worker.postMessage({
     type: 'error',
     id,
+    scope,
     message: error instanceof Error ? error.message : 'Could not read the local catalogue.'
   })
 }
@@ -67,11 +69,14 @@ worker.onmessage = ({ data }) => {
     if (data.type === 'search') {
       const hits = parse<Hit[]>(engine.search(data.query, 5))
       worker.postMessage({ type: 'search', id: data.id, hits })
-    } else {
+    } else if (data.type === 'match') {
       const result = parse<MatchResult>(engine.match(data.brand))
       worker.postMessage({ type: 'match', id: data.id, result })
+    } else {
+      const estimate = parse<PrescriptionEstimate>(engine.prescription(JSON.stringify(data.items)))
+      worker.postMessage({ type: 'prescription', id: data.id, estimate })
     }
   } catch (error) {
-    reportError(error, data.id)
+    reportError(error, data.id, data.type === 'prescription' ? 'prescription' : undefined)
   }
 }
