@@ -38,6 +38,8 @@ The feature pull request passed GitHub Actions. A separate draft pull request ch
 
 2026-12-19 brand search check. All four expected names appeared in the top three over 241,954 distinct names from 246,068 brand rows. The native Go benchmark measured about 2.5–5.5 ms per warm query. In Node, the first WASM search took about 4.2 seconds including index construction. The next three took 8–14 ms. The mistyped Augmentin query suggested the full catalogue name and returned no exact match when passed directly to the match API. Go tests and the Vite build passed.
 
+Web UI check. The Vite production build passed. A Node worker-thread and DOM harness exercised the built bundles with the local catalogue. It verified typo suggestions, keyboard focus, explicit brand selection, Augmentin code 39 and savings, and the unmatched state. The browser host was unavailable for visual verification at 360 px.
+
 ## Links
 
 - [Parser tests](../../data/scripts/test_parse_janaushadhi.py)
