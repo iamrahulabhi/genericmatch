@@ -1,0 +1,77 @@
+import type { Hit, MatchResult, Reply, Request } from './protocol'
+
+type Engine = {
+  load(indexJSON: string): string
+  match(brandName: string): string
+  search(query: string, limit: number): string
+}
+
+const worker = globalThis as unknown as {
+  Go: new () => {
+    importObject: WebAssembly.Imports
+    run(instance: WebAssembly.Instance): Promise<void>
+  }
+  genericmatch?: Engine
+  onmessage: ((event: MessageEvent<Request>) => void) | null
+  postMessage(message: Reply): void
+}
+
+async function compressedAsset(base: string, file: string, contentType: string) {
+  const response = await fetch(new URL(file, base))
+  if (!response.ok || !response.body) throw new Error('Could not load the local catalogue assets.')
+  return new Response(response.body.pipeThrough(new DecompressionStream('gzip')), {
+    headers: { 'Content-Type': contentType }
+  })
+}
+
+function parse<T>(value: string): T {
+  const decoded = JSON.parse(value)
+  if (decoded.error) throw new Error(decoded.error)
+  return decoded as T
+}
+
+async function load(base: string) {
+  const runtimeURL = new URL('wasm_exec.js', base).href
+  const [, module, catalogue] = await Promise.all([
+    import(/* @vite-ignore */ runtimeURL),
+    WebAssembly.compileStreaming(compressedAsset(base, 'engine.wasm.gz', 'application/wasm')),
+    compressedAsset(base, 'index.json.gz', 'application/json').then(response => response.text())
+  ])
+  const runtime = new worker.Go()
+  const instance = await WebAssembly.instantiate(module, runtime.importObject)
+  void runtime.run(instance).catch(error => reportError(error))
+  const engine = worker.genericmatch
+  if (!engine) throw new Error('Could not start the local catalogue engine.')
+  parse(engine.load(catalogue))
+  // Build the trigram index off the main thread before accepting searches.
+  parse(engine.search('Augmentin 625', 1))
+  worker.postMessage({ type: 'ready' })
+}
+
+function reportError(error: unknown, id?: number) {
+  worker.postMessage({
+    type: 'error',
+    id,
+    message: error instanceof Error ? error.message : 'Could not read the local catalogue.'
+  })
+}
+
+worker.onmessage = ({ data }) => {
+  if (data.type === 'load') {
+    void load(data.base).catch(error => reportError(error))
+    return
+  }
+  try {
+    const engine = worker.genericmatch
+    if (!engine) throw new Error('The local catalogue is still loading.')
+    if (data.type === 'search') {
+      const hits = parse<Hit[]>(engine.search(data.query, 5))
+      worker.postMessage({ type: 'search', id: data.id, hits })
+    } else {
+      const result = parse<MatchResult>(engine.match(data.brand))
+      worker.postMessage({ type: 'match', id: data.id, result })
+    }
+  } catch (error) {
+    reportError(error, data.id)
+  }
+}
