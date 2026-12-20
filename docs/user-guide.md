@@ -26,3 +26,5 @@ make build-wasm
 ```
 
 If the Jan Aushadhi JSON is stored elsewhere, pass its path with `-generics`. The build places `engine.wasm`, `wasm_exec.js`, and the compressed engine and index in `web/public/`. **Start web app** opens the demo page, which logs the Augmentin 625 match to the browser console. The page downloads the gzip files and decompresses them locally.
+
+After the catalogue loads, run `JSON.parse(genericmatch.search("augmntin 625", 3))` in the browser console for up to three brand suggestions. Confirm a catalogue name before passing it to `genericmatch.match`. The first search builds the local trigram index.

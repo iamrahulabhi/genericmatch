@@ -36,6 +36,8 @@ The feature pull request passed GitHub Actions. A separate draft pull request ch
 
 2026-12-19 browser transfer check. The browser build serves a 4,163,337-byte gzip index and a 1,178,634-byte gzip WASM file. The uncompressed index is 33,574,084 bytes. Three cold Node runs of the production JavaScript bundle with a minimal DOM shim, simulated shared 25 Mbps throughput, and 50 ms response delay made WASM callable in 872–919 ms. The first catalogue match took 6.0–6.3 seconds. Each console result agreed with the CLI on the Augmentin brand, composition, generic name, code, prices, and savings. The browser host was unavailable for a native browser measurement.
 
+2026-12-19 brand search check. All four expected names appeared in the top three over 241,954 distinct names from 246,068 brand rows. The native Go benchmark measured about 2.5–5.5 ms per warm query. In Node, the first WASM search took about 4.2 seconds including index construction. The next three took 8–14 ms. The mistyped Augmentin query suggested the full catalogue name and returned no exact match when passed directly to the match API. Go tests and the Vite build passed.
+
 ## Links
 
 - [Parser tests](../../data/scripts/test_parse_janaushadhi.py)

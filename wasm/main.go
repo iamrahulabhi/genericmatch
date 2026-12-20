@@ -4,6 +4,7 @@ package main
 
 import (
 	"encoding/json"
+	"math"
 	"strings"
 	"syscall/js"
 
@@ -32,7 +33,20 @@ func main() {
 		}
 		return toJSON(index.Match(args[0].String()))
 	})
-	js.Global().Set("genericmatch", map[string]any{"load": load, "match": match})
+	search := js.FuncOf(func(_ js.Value, args []js.Value) any {
+		if len(args) != 2 || args[0].Type() != js.TypeString || args[1].Type() != js.TypeNumber {
+			return errorJSON("search expects a query and an integer limit")
+		}
+		limit := args[1].Float()
+		if limit != math.Trunc(limit) || limit < math.MinInt32 || limit > math.MaxInt32 {
+			return errorJSON("search limit must be a 32-bit integer")
+		}
+		if index == nil {
+			return errorJSON("load a catalogue index before searching")
+		}
+		return toJSON(index.Search(args[0].String(), int(limit)))
+	})
+	js.Global().Set("genericmatch", map[string]any{"load": load, "match": match, "search": search})
 	select {}
 }
 
