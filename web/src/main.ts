@@ -6,7 +6,6 @@ const input = document.querySelector<HTMLInputElement>('#brand-search')!
 const status = document.getElementById('search-status')!
 const suggestions = document.getElementById('suggestions')!
 const resultCard = document.getElementById('result')!
-const noMatch = document.getElementById('no-match')!
 const matched = document.getElementById('matched')!
 const currency = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' })
 
@@ -26,7 +25,7 @@ function clearSuggestions() {
 
 function showResult(result: MatchResult) {
   put('result-brand', result.brand)
-  noMatch.hidden = result.matched
+  put('reason', result.reason)
   matched.hidden = !result.matched
   if (result.matched) {
     put('composition', result.composition ?? '')
@@ -35,7 +34,6 @@ function showResult(result: MatchResult) {
     showPrice('brand', result.brand_price_paise, result.brand_pack, result.brand_price_source)
     showPrice('generic', result.generic_price_paise, result.generic_pack, result.generic_price_source)
     put('savings', amount(result.savings_per_brand_pack_paise))
-    put('reason', result.reason)
   }
   resultCard.hidden = false
 }
@@ -72,7 +70,7 @@ function showSuggestions(hits: Hit[]) {
   clearSuggestions()
   if (hits.length === 0) {
     status.textContent = ''
-    showResult({ matched: false, brand: input.value.trim(), reason: noMatch.textContent ?? '' })
+    showResult({ matched: false, brand: input.value.trim(), reason: 'No exact generic, ask your pharmacist' })
     return
   }
   for (const hit of hits) {

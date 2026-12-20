@@ -40,6 +40,8 @@ The feature pull request passed GitHub Actions. A separate draft pull request ch
 
 Web UI check. The Vite production build passed. A Node worker-thread and DOM harness exercised the built bundles with the local catalogue. It verified typo suggestions, keyboard focus, explicit brand selection, Augmentin code 39 and savings, and the unmatched state. The browser host was unavailable for visual verification at 360 px.
 
+Result and request check. The production UI harness passed the matched and unmatched flows after the reason and safety line were moved into the shared result card. The worker harness observed only local requests for `engine.wasm.gz` and `index.json.gz`, with the local `wasm_exec.js` loaded as a module. The native browser host remained unavailable for a phone layout check or a DevTools capture.
+
 ## Links
 
 - [Parser tests](../../data/scripts/test_parse_janaushadhi.py)
