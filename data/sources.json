@@ -14,5 +14,21 @@
     "download_date": "2026-11-28",
     "redistribution_permissions": "unverified",
     "price_unit": "paise"
+  },
+  "kendras": {
+    "publisher": "Pharmaceuticals & Medical Devices Bureau of India (PMBI)",
+    "source_url": "https://janaushadhi.gov.in/near-by-kendra/",
+    "download_date": null,
+    "redistribution_permissions": "unverified",
+    "validation_sample": {
+      "source_url": "https://www.pmbi.co.in/pdf/List%20of%2075%20Locations%20for%20JAD-2022_25022022.pdf",
+      "download_date": "2026-12-20"
+    }
+  },
+  "pincodes": {
+    "publisher": "Department of Posts, Ministry of Communications",
+    "source_url": "https://data.gov.in/resource/all-india-pincode-directory-till-last-month",
+    "download_date": null,
+    "redistribution_permissions": "verify against the terms of the downloaded resource"
   }
 }

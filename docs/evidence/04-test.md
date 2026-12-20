@@ -44,6 +44,8 @@ Result and request check. The production UI harness passed the matched and unmat
 
 Prescription mode check. The Go suite passed with tests for packs of 10, 15 and 30, fractional daily quantities, rounding, negative savings, and incomplete price and formulation data. WASM rebuilt and the Vite build passed. The production-worker UI harness entered four synthetic rows separated by commas and a newline. Three rows had exact catalogue matches and two had daily tablet counts. The summary showed monthly savings of ₹456.21 and yearly savings of ₹5,550.56. The worker requested only local assets.
 
+Kendra locator check. The historical PMBI Diwas PDF yielded 75 of 75 rows with addresses and pincodes. All 75 lacked supplied store coordinates. The two official pincode CSV downloads inspected lacked latitude and longitude columns, so the coordinate join was verified with fixtures. The Python suite and the web distance tests passed. No nationwide geocoded catalogue was produced.
+
 ## Links
 
 - [Parser tests](../../data/scripts/test_parse_janaushadhi.py)

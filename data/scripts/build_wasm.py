@@ -31,3 +31,8 @@ index = ROOT / "data" / "processed" / "index.json"
 if index.is_file():
     compress(index, OUT / "index.json.gz")
     (OUT / "index.json").unlink(missing_ok=True)
+
+for filename in ("kendras.json", "pincodes.json"):
+    locator_data = ROOT / "data" / "processed" / filename
+    if locator_data.is_file():
+        shutil.copyfile(locator_data, OUT / filename)

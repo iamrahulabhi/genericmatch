@@ -55,6 +55,15 @@ textarea { width: 100%; min-height: 6rem; resize: vertical; padding: .7rem .85re
 .prescription-row strong { overflow-wrap: anywhere; }
 .prescription-row label { margin-top: .4rem; }
 .prescription-row input { max-width: 12rem; padding-inline: .75rem; }
+.locator form { margin-top: .8rem; }
+.locator-input { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .4rem; }
+.locator-input input { flex: 1 1 7rem; min-width: 0; padding-inline: .75rem; }
+.location-button { min-height: 2.75rem; padding: .6rem .8rem; border: 0; border-radius: .55rem; color: #fff; background: var(--teal); font: inherit; font-weight: 650; cursor: pointer; }
+.locator > .location-button { margin-top: .75rem; }
+#kendra-map { height: clamp(14rem, 54vw, 24rem); margin-top: .75rem; border-radius: .7rem; background: #eef4f1; }
+.kendra-list { margin: .75rem 0 0; padding: 0; list-style: none; }
+.kendra-list li { padding: .8rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.kendra-list a { color: var(--teal); }
 
 @media (min-width: 36rem) {
   .prices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
