@@ -44,7 +44,7 @@ input { width: 100%; min-height: 3.15rem; padding: .65rem .9rem .65rem 2.6rem; b
 .prices dd:not(.price-source) { font-size: 1.125rem; font-weight: 750; }
 .prices .price-source { font-size: .875rem; color: var(--quiet); }
 .prices .savings { background: #dff2e9; color: #064b40; }
-.reason, .advice, #no-match { margin-top: .95rem; }
+.reason, .advice { margin-top: .95rem; }
 .reason { color: var(--quiet); }
 .advice { border-top: 1px solid var(--line); padding-top: .85rem; font-weight: 650; }
 
