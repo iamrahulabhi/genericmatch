@@ -1,18 +1,50 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare branded medicines with exact Jan Aushadhi catalogue matches on your device.">
   <title>GenericMatch</title>
-  <style>
-    body { font: 1.15rem/1.6 system-ui, sans-serif; margin: 12vh auto; max-width: 36rem; padding: 0 1.5rem; color: #173b31; }
-    output { display: block; font-weight: 650; }
-  </style>
 </head>
 <body>
-  <main>
-    <h1>GenericMatch</h1>
-    <output id="result" aria-live="polite">Loading the Go engine…</output>
+  <header class="site-header">
+    <div class="frame brandmark">
+      <span class="brand-icon" aria-hidden="true"></span>
+      <span>GenericMatch</span>
+    </div>
+  </header>
+  <main class="frame layout">
+    <section class="search-section" aria-labelledby="heading">
+      <h1>Find an exact generic match.</h1>
+      <p class="intro">Search for a branded medicine and compare it with the Jan Aushadhi catalogue.</p>
+      <form id="search-form" role="search">
+        <label for="brand-search">Brand name</label>
+        <div class="search-field">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="brand-search" type="search" placeholder="e.g. Augmentin 625" autocomplete="off" spellcheck="false" aria-describedby="search-status">
+        </div>
+        <p id="search-status" class="status" role="status">Loading the local catalogue…</p>
+        <ul id="suggestions" class="suggestions" aria-label="Brand suggestions" hidden></ul>
+      </form>
+      <p class="privacy">Your search stays on this device.</p>
+    </section>
+    <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden>
+      <h2 id="result-brand"></h2>
+      <div id="matched" hidden>
+        <dl class="details">
+          <div><dt>Composition</dt><dd id="composition"></dd></div>
+          <div><dt>Jan Aushadhi generic</dt><dd id="generic"></dd></div>
+          <div><dt>Drug code</dt><dd id="drug-code"></dd></div>
+        </dl>
+        <dl class="prices">
+          <div><dt>Branded price</dt><dd id="brand-price"></dd><dd id="brand-source" class="price-source"></dd></div>
+          <div><dt>Generic price</dt><dd id="generic-price"></dd><dd id="generic-source" class="price-source"></dd></div>
+          <div class="savings"><dt>Savings per brand pack</dt><dd id="savings"></dd></div>
+        </dl>
+      </div>
+      <p id="reason" class="reason"></p>
+      <p class="advice">Confirm with your doctor or pharmacist before switching.</p>
+    </section>
   </main>
   <script type="module" src="./src/main.ts"></script>
 </body>

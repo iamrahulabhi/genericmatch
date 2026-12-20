@@ -1,64 +1,160 @@
-declare global {
-  interface Window {
-    Go: new () => {
-      importObject: WebAssembly.Imports
-      run(instance: WebAssembly.Instance): Promise<void>
-    }
-    genericmatch: {
-      load(indexJSON: string): string
-      match(brandName: string): string
-      search(query: string, limit: number): string
-    }
+import './style.css'
+import type { Hit, MatchResult, PriceSource, Reply, Request } from './protocol'
+
+const form = document.querySelector<HTMLFormElement>('#search-form')!
+const input = document.querySelector<HTMLInputElement>('#brand-search')!
+const status = document.getElementById('search-status')!
+const suggestions = document.getElementById('suggestions')!
+const resultCard = document.getElementById('result')!
+const matched = document.getElementById('matched')!
+const currency = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' })
+
+let revision = 0
+let timer: number | undefined
+let ready = false
+let failed = false
+
+function put(id: string, value: string) {
+  document.getElementById(id)!.textContent = value
+}
+
+function clearSuggestions() {
+  suggestions.replaceChildren()
+  suggestions.hidden = true
+}
+
+function showResult(result: MatchResult) {
+  put('result-brand', result.brand)
+  put('reason', result.reason)
+  matched.hidden = !result.matched
+  if (result.matched) {
+    put('composition', result.composition ?? '')
+    put('generic', result.generic ?? '')
+    put('drug-code', result.drug_code ?? '')
+    showPrice('brand', result.brand_price_paise, result.brand_pack, result.brand_price_source)
+    showPrice('generic', result.generic_price_paise, result.generic_pack, result.generic_price_source)
+    put('savings', amount(result.savings_per_brand_pack_paise))
+  }
+  resultCard.hidden = false
+}
+
+function amount(paise?: number) {
+  return paise === undefined ? 'Unavailable' : currency.format(paise / 100)
+}
+
+function showPrice(kind: 'brand' | 'generic', price?: number, pack?: string, source?: PriceSource) {
+  put(kind + '-price', price === undefined || !pack ? amount(price) : amount(price) + ' · ' + pack)
+  put(kind + '-source', price === undefined ? '' : [
+    source?.publisher || source?.source_url || 'Source unavailable',
+    source?.download_date ? 'Retrieved ' + source.download_date : 'Retrieval date unavailable'
+  ].join(' · '))
+}
+
+let worker: Worker | undefined
+function send(message: Request) {
+  worker?.postMessage(message)
+}
+
+function confirmBrand(name: string) {
+  revision++
+  window.clearTimeout(timer)
+  input.value = name
+  input.focus()
+  clearSuggestions()
+  resultCard.hidden = true
+  status.textContent = 'Checking the catalogue…'
+  send({ type: 'match', id: revision, brand: name })
+}
+
+function showSuggestions(hits: Hit[]) {
+  clearSuggestions()
+  if (hits.length === 0) {
+    status.textContent = ''
+    showResult({ matched: false, brand: input.value.trim(), reason: 'No exact generic, ask your pharmacist' })
+    return
+  }
+  for (const hit of hits) {
+    const item = document.createElement('li')
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.textContent = hit.name
+    button.addEventListener('click', () => confirmBrand(hit.name))
+    item.append(button)
+    suggestions.append(item)
+  }
+  suggestions.hidden = false
+  status.textContent = 'Choose a brand to check for an exact match.'
+}
+
+function queueSearch() {
+  const id = ++revision
+  const query = input.value.trim()
+  window.clearTimeout(timer)
+  clearSuggestions()
+  resultCard.hidden = true
+  if (failed) return
+  if (!ready) {
+    status.textContent = 'Loading the local catalogue…'
+    return
+  }
+  if (!query) {
+    status.textContent = ''
+    return
+  }
+  status.textContent = 'Searching…'
+  timer = window.setTimeout(() => send({ type: 'search', id, query }), 120)
+}
+
+function receive({ data }: MessageEvent<Reply>) {
+  if (data.type === 'ready') {
+    ready = true
+    queueSearch()
+    return
+  }
+  if (data.id !== undefined && data.id !== revision) return
+  if (data.type === 'search') {
+    showSuggestions(data.hits)
+  } else if (data.type === 'match') {
+    status.textContent = ''
+    showResult(data.result)
+  } else {
+    if (data.id === undefined) failed = true
+    status.textContent = data.message
   }
 }
 
-async function loadRuntime(base: string) {
-  const script = document.createElement('script')
-  script.src = base + 'wasm_exec.js'
-  await new Promise<void>((resolve, reject) => {
-    script.onload = () => resolve()
-    script.onerror = () => reject(new Error('Go runtime failed to load'))
-    document.head.append(script)
-  })
-}
+input.addEventListener('input', queueSearch)
+form.addEventListener('submit', event => {
+  event.preventDefault()
+  if (!suggestions.hidden) suggestions.querySelector('button')?.focus()
+})
+form.addEventListener('keydown', event => {
+  const buttons = Array.from(suggestions.querySelectorAll('button'))
+  if (event.key === 'Escape' && !suggestions.hidden) {
+    event.preventDefault()
+    clearSuggestions()
+    status.textContent = ''
+    input.focus()
+  } else if (buttons.length && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+    event.preventDefault()
+    const current = buttons.findIndex(button => button === document.activeElement)
+    const next = event.key === 'ArrowDown'
+      ? Math.min(current + 1, buttons.length - 1)
+      : current - 1
+    if (next < 0) input.focus()
+    else buttons[next].focus()
+  }
+})
 
-async function fetchCompressed(url: string, contentType: string, error: string) {
-  const response = await fetch(url)
-  if (!response.ok || !response.body) throw new Error(error)
-  const body = response.body.pipeThrough(new DecompressionStream('gzip'))
-  return new Response(body, { headers: { 'Content-Type': contentType } })
+try {
+  worker = new Worker(new URL('./catalogue-worker.ts', import.meta.url), { type: 'module' })
+  worker.onmessage = receive
+  worker.onerror = () => {
+    failed = true
+    status.textContent = 'Could not start the local catalogue.'
+  }
+  send({ type: 'load', base: new URL(import.meta.env.BASE_URL, document.baseURI).href })
+} catch {
+  failed = true
+  status.textContent = 'Could not start the local catalogue.'
 }
-
-async function startEngine(base: string) {
-  const [, module] = await Promise.all([
-    loadRuntime(base),
-    WebAssembly.compileStreaming(fetchCompressed(base + 'engine.wasm.gz', 'application/wasm', 'Go binary failed to load'))
-  ])
-  const runtime = new window.Go()
-  const instance = await WebAssembly.instantiate(module, runtime.importObject)
-  void runtime.run(instance).catch(showError)
-}
-
-async function runExample() {
-  const base = import.meta.env.BASE_URL
-  const [, catalogue] = await Promise.all([
-    startEngine(base),
-    fetchCompressed(base + 'index.json.gz', 'application/json', 'Build the catalogue index and WASM, then reload.')
-      .then(response => response.text())
-  ])
-  const loaded = JSON.parse(window.genericmatch.load(catalogue))
-  if (loaded.error) throw new Error(loaded.error)
-  const result = JSON.parse(window.genericmatch.match('Augmentin 625'))
-  if (result.error) throw new Error(result.error)
-  console.log('GenericMatch Augmentin 625', result)
-  document.getElementById('result')!.textContent = result.matched
-    ? `Augmentin 625 · catalogue code ${result.drug_code}`
-    : result.reason
-}
-
-function showError(error: unknown) {
-  document.getElementById('result')!.textContent = error instanceof Error ? error.message : 'Could not load GenericMatch.'
-}
-
-runExample().catch(showError)
-export {}
