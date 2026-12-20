@@ -150,8 +150,12 @@ def main():
     except (OSError, ValueError, csv.Error, ImportError) as error:
         print(error, file=sys.stderr)
         return 1
+    missing = [row for row in kendras if row["latitude"] is None]
     print(f"Total Kendra rows: {len(kendras)}")
-    print(f"Rows without coordinates: {sum(row['latitude'] is None for row in kendras)}")
+    print(f"Coordinate coverage: {(len(kendras) - len(missing)) / len(kendras):.1%}")
+    print(f"Rows without coordinates: {len(missing)}")
+    for row in missing:
+        print(f"  {row['name']} | {row['state'] or 'state unavailable'} | {row['pincode'] or 'pincode unavailable'}")
     return 0
 
 

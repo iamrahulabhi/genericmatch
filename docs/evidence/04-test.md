@@ -46,6 +46,8 @@ Prescription mode check. The Go suite passed with tests for packs of 10, 15 and 
 
 Kendra locator check. The historical PMBI Diwas PDF yielded 75 of 75 rows with addresses and pincodes. All 75 lacked supplied store coordinates. The two official pincode CSV downloads inspected lacked latitude and longitude columns, so the coordinate join was verified with fixtures. The Python suite and the web distance tests passed. No nationwide geocoded catalogue was produced.
 
+Kendra acceptance check. The parser now prints percentage coverage and lists the name, state, and pincode of every unresolved row. The parser tests passed. A production-bundle DOM harness simulated denied geolocation and entered Pune pincode 411001. It showed the five nearest synthetic rows from six candidates, with approximate distances and directions links. The live map and nationwide coverage remain unverified without the official coordinate file.
+
 ## Links
 
 - [Parser tests](../../data/scripts/test_parse_janaushadhi.py)

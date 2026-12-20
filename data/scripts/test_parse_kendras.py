@@ -72,5 +72,7 @@ class KendraParserTests(unittest.TestCase):
             )
             self.assertIn("Total Kendra rows: 2", completed.stdout)
             self.assertIn("Rows without coordinates: 1", completed.stdout)
+            self.assertIn("Coordinate coverage: 50.0%", completed.stdout)
+            self.assertIn("Jan Aushadhi Kendra PMBJK2 | Example | 200001", completed.stdout)
             self.assertEqual(json.loads((output / "pincodes.json").read_text()), {"110001": [28.6, 77.2]})
             self.assertEqual(len(json.loads((output / "kendras.json").read_text())), 2)
