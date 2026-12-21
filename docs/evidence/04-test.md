@@ -42,6 +42,8 @@ Web UI check. The Vite production build passed. A Node worker-thread and DOM har
 
 Result and request check. The production UI harness passed the matched and unmatched flows after the reason and safety line were moved into the shared result card. The worker harness observed only local requests for `engine.wasm.gz` and `index.json.gz`, with the local `wasm_exec.js` loaded as a module. The native browser host remained unavailable for a phone layout check or a DevTools capture.
 
+Pages build check. An isolated checkout-style staging directory built the fictional index, Go WASM, runtime, and Vite assets with the `/genericmatch/` base. The resulting artifact included the compressed fixture index. GitHub confirmed that the repository's Pages publishing source is set to GitHub Actions. The workflow runs on pushes to `main`.
+
 ## Links
 
 - [Parser tests](../../data/scripts/test_parse_janaushadhi.py)

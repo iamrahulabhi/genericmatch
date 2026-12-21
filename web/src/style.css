@@ -52,3 +52,12 @@ input { width: 100%; min-height: 3.15rem; padding: .65rem .9rem .65rem 2.6rem; b
   .prices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .savings { grid-column: 1 / -1; }
 }
+
+#demo-notice { margin-top: .8rem; padding: .65rem .8rem; border: 1px solid var(--line); border-radius: .55rem; background: #fff; }
+.site-footer { border-top: 1px solid var(--line); background: #fff; padding-block: 1.5rem; color: var(--quiet); }
+.site-footer h2 { color: #163433; font-size: 1.125rem; }
+.site-footer ul { list-style: none; padding: 0; margin-block: .8rem; }
+.site-footer li + li { margin-top: .6rem; }
+.site-footer li span { display: block; font-size: .875rem; overflow-wrap: anywhere; }
+.site-footer a { color: var(--teal); }
+.site-footer p { font-size: .875rem; }

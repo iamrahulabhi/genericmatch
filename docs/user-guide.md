@@ -28,3 +28,7 @@ make build-wasm
 If the Jan Aushadhi JSON is stored elsewhere, pass its path with `-generics`. The build places `engine.wasm`, `wasm_exec.js`, and the compressed engine and index in `web/public/`. **Start web app** opens the catalogue search. The page downloads the gzip files and decompresses them locally.
 
 Type a brand name to see suggestions, then select the full catalogue name to check for an exact match. You can move through suggestions with the arrow keys and select with Enter. The page shows pack prices with their sources and retrieval dates where available. Search and matching run in a local worker.
+
+## GitHub Pages
+
+The Pages workflow builds and publishes the fictional demo on pushes to `main`. The demo uses the repository's test catalogue, including `Example 20 Tablet`. It uses the repository name as its base path. The source footer reads publisher dates and retrieval dates from `data/sources.json`. Last-updated dates are shown as unavailable when the publisher date has yet to be recorded.
