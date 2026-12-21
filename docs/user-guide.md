@@ -29,6 +29,12 @@ If the Jan Aushadhi JSON is stored elsewhere, pass its path with `-generics`. Th
 
 Type a brand name to see suggestions, then select the full catalogue name to check for an exact match. You can move through suggestions with the arrow keys and select with Enter. The page shows pack prices with their sources and retrieval dates where available. Search and matching run in a local worker.
 
+Open **Prescription mode** to enter one brand per line or a comma-separated list. Enter tablets per day for any row you want to include in the estimate. A blank daily count still allows an exact catalogue match to be counted. The cost totals include rows with an exact tablet match, known pack prices and quantities, and a positive daily count. Estimates use 30 days per month and 365 days per year.
+
+Open **Find a nearby Jan Aushadhi Kendra** to use browser location permission or enter a pincode. The list shows up to five Kendras by straight-line distance. A pincode-centre pin is approximate, and directions for one use the listed store address. The locator looks up pincodes against local data and requests OpenStreetMap tiles only when displaying results. [Preparing the locator files](data-sources.md#kendra-locator)
+
 ## GitHub Pages
+
+The public demo includes prescription estimates using fictional catalogue entries. The Kendra locator is available in local builds with the locator data files.
 
 The Pages workflow builds and publishes the fictional demo on pushes to `main`. The demo uses the repository's test catalogue, including `Example 20 Tablet`. It uses the repository name as its base path. The source footer reads publisher dates and retrieval dates from `data/sources.json`. Last-updated dates are shown as unavailable when the publisher date has yet to be recorded.

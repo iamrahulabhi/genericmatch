@@ -25,13 +25,40 @@ export interface MatchResult {
   reason: string
 }
 
+export interface PrescriptionItem {
+  brand: string
+  tablets_per_day: string
+}
+
+interface PeriodCost {
+  brand_paise: number
+  generic_paise: number
+  savings_paise: number
+}
+
+export interface PrescriptionEstimate {
+  rows: {
+    brand: string
+    matched: boolean
+    costs?: { unit: PeriodCost; monthly: PeriodCost; yearly: PeriodCost }
+    status: string
+  }[]
+  exact_matches: number
+  estimated_rows: number
+  monthly: PeriodCost
+  yearly: PeriodCost
+  sources: Record<'brands' | 'janaushadhi', PriceSource>
+}
+
 export type Request =
   | { type: 'load'; base: string }
   | { type: 'search'; id: number; query: string }
   | { type: 'match'; id: number; brand: string }
+  | { type: 'prescription'; id: number; items: PrescriptionItem[] }
 
 export type Reply =
   | { type: 'ready' }
   | { type: 'search'; id: number; hits: Hit[] }
   | { type: 'match'; id: number; result: MatchResult }
-  | { type: 'error'; id?: number; message: string }
+  | { type: 'prescription'; id: number; estimate: PrescriptionEstimate }
+  | { type: 'error'; id?: number; scope?: 'prescription'; message: string }

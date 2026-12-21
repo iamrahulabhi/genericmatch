@@ -46,6 +46,44 @@
       <p id="reason" class="reason"></p>
       <p class="advice">Confirm with your doctor or pharmacist before switching.</p>
     </section>
+    <details class="prescription">
+      <summary>Prescription mode</summary>
+      <label for="prescription-input">Medicines</label>
+      <textarea id="prescription-input" rows="4" placeholder="One brand name per line, or separate names with commas" autocomplete="off" spellcheck="false" aria-describedby="prescription-help"></textarea>
+      <p class="status" id="prescription-help">Use complete brand names. Enter tablets per day only as prescribed.</p>
+      <div id="prescription-rows"></div>
+      <p id="prescription-status" class="status" role="status"></p>
+      <section id="prescription-summary" class="result" aria-labelledby="prescription-heading" aria-live="polite" hidden>
+        <h2 id="prescription-heading">Prescription estimate</h2>
+        <dl class="prices">
+          <div><dt>Total monthly savings</dt><dd id="monthly-savings"></dd><dd id="monthly-costs" class="price-source"></dd></div>
+          <div><dt>Total yearly savings</dt><dd id="yearly-savings"></dd><dd id="yearly-costs" class="price-source"></dd></div>
+          <div class="savings"><dt>Medicines with an exact generic</dt><dd id="exact-count"></dd></div>
+        </dl>
+        <p id="estimate-coverage" class="reason"></p>
+        <p id="estimate-sources" class="status"></p>
+        <p class="advice">Confirm with your doctor or pharmacist before switching.</p>
+      </section>
+    </details>
+    <details class="prescription locator" id="locator-panel" hidden>
+      <summary>Find a nearby Jan Aushadhi Kendra</summary>
+      <p class="intro">Use your location or enter a six-digit pincode.</p>
+      <button type="button" class="location-button" id="locate-device">Use my location</button>
+      <form id="locator-form">
+        <label for="locator-pin">Pincode</label>
+        <div class="locator-input">
+          <input id="locator-pin" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" pattern="[1-9][0-9]{5}" required placeholder="e.g. 110001">
+          <button type="submit" class="location-button">Find Kendras</button>
+        </div>
+      </form>
+      <p class="status" id="locator-status" role="status"></p>
+      <div id="locator-results" hidden>
+        <div id="kendra-map" aria-label="Map of nearby Jan Aushadhi Kendras"></div>
+        <p class="status">Distances are straight-line estimates. Approximate pins show a pincode centre.</p>
+        <ol id="kendra-list" class="kendra-list" aria-label="Nearest Kendras"></ol>
+      </div>
+      <p class="privacy">Map tiles load from OpenStreetMap after a lookup. Directions open an external map.</p>
+    </details>
   </main>
   <footer class="site-footer">
     <div class="frame">

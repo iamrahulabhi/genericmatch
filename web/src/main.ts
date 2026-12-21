@@ -1,6 +1,8 @@
 import './style.css'
 import { showSourceCredits } from './source-credits'
 import type { Hit, MatchResult, PriceSource, Reply, Request } from './protocol'
+import { setupPrescription } from './prescription'
+import { setupLocator } from './locator'
 
 const form = document.querySelector<HTMLFormElement>('#search-form')!
 const input = document.querySelector<HTMLInputElement>('#brand-search')!
@@ -40,7 +42,7 @@ function showResult(result: MatchResult) {
 }
 
 function amount(paise?: number) {
-  return paise === undefined ? 'Unavailable' : currency.format(paise / 100)
+  return paise === undefined || !Number.isSafeInteger(paise) ? 'Unavailable' : currency.format(paise / 100)
 }
 
 function showPrice(kind: 'brand' | 'generic', price?: number, pack?: string, source?: PriceSource) {
@@ -55,6 +57,8 @@ let worker: Worker | undefined
 function send(message: Request) {
   worker?.postMessage(message)
 }
+
+const prescription = setupPrescription(send, amount)
 
 function confirmBrand(name: string) {
   revision++
@@ -107,9 +111,14 @@ function queueSearch() {
 }
 
 function receive({ data }: MessageEvent<Reply>) {
+  if (data.type === 'prescription' || data.type === 'error' && data.scope === 'prescription') {
+    prescription.receive(data)
+    return
+  }
   if (data.type === 'ready') {
     ready = true
     queueSearch()
+    prescription.ready()
     return
   }
   if (data.id !== undefined && data.id !== revision) return
@@ -119,7 +128,10 @@ function receive({ data }: MessageEvent<Reply>) {
     status.textContent = ''
     showResult(data.result)
   } else {
-    if (data.id === undefined) failed = true
+    if (data.id === undefined) {
+      failed = true
+      prescription.fail(data.message)
+    }
     status.textContent = data.message
   }
 }
@@ -128,6 +140,9 @@ showSourceCredits()
 if (import.meta.env.VITE_CATALOGUE_MODE === 'demo') {
   document.getElementById('demo-notice')!.hidden = false
   input.placeholder = 'e.g. Example 20 Tablet'
+} else {
+  document.getElementById('locator-panel')!.hidden = false
+  setupLocator()
 }
 
 input.addEventListener('input', queueSearch)
@@ -159,9 +174,11 @@ try {
   worker.onerror = () => {
     failed = true
     status.textContent = 'Could not start the local catalogue.'
+    prescription.fail(status.textContent)
   }
   send({ type: 'load', base: new URL(import.meta.env.BASE_URL, document.baseURI).href })
 } catch {
   failed = true
   status.textContent = 'Could not start the local catalogue.'
+  prescription.fail(status.textContent)
 }
