@@ -33,6 +33,7 @@ input { width: 100%; min-height: 3.15rem; padding: .65rem .9rem .65rem 2.6rem; b
 textarea { width: 100%; min-height: 6rem; resize: vertical; padding: .7rem .85rem; border: 1px solid #729f95; border-radius: .7rem; background: #fff; color: inherit; font: inherit; }
 :focus-visible { outline: 3px solid #158575; outline-offset: 2px; }
 .status, .privacy { color: var(--quiet); font-size: .875rem; margin-top: .55rem; }
+#demo-notice { margin-top: .8rem; padding: .65rem .8rem; border: 1px solid var(--line); border-radius: .55rem; background: #fff; }
 .suggestions { list-style: none; margin: .45rem 0 0; padding: .25rem; background: #fff; border: 1px solid var(--line); border-radius: .7rem; }
 .suggestions li + li { border-top: 1px solid var(--line); }
 .suggestions button { display: block; width: 100%; min-height: 2.75rem; padding: .6rem .8rem; border: 0; border-radius: .4rem; text-align: left; color: inherit; background: transparent; font: inherit; cursor: pointer; overflow-wrap: anywhere; }
@@ -64,6 +65,13 @@ textarea { width: 100%; min-height: 6rem; resize: vertical; padding: .7rem .85re
 .kendra-list { margin: .75rem 0 0; padding: 0; list-style: none; }
 .kendra-list li { padding: .8rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 .kendra-list a { color: var(--teal); }
+.site-footer { border-top: 1px solid var(--line); background: #fff; padding-block: 1.5rem; color: var(--quiet); }
+.site-footer h2 { color: #163433; font-size: 1.125rem; }
+.site-footer ul { list-style: none; padding: 0; margin-block: .8rem; }
+.site-footer li + li { margin-top: .6rem; }
+.site-footer li span { display: block; font-size: .875rem; overflow-wrap: anywhere; }
+.site-footer a { color: var(--teal); }
+.site-footer p { font-size: .875rem; }
 
 @media (min-width: 36rem) {
   .prices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
