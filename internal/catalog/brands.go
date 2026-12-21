@@ -39,6 +39,7 @@ func parseBrand(row BrandRow) (engine.Product, error) {
 	if err != nil || engine.Key(product) == "" || engine.Key(product) != engine.Key(packed) {
 		return engine.Product{}, fmt.Errorf("brand name and pack do not agree on formulation")
 	}
+	normalizeVerifiedBrand(row.Name, &packed)
 	packed.PricePaise = row.Price
 	return packed, nil
 }
