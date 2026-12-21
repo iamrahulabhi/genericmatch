@@ -48,6 +48,8 @@ Kendra locator check. The historical PMBI Diwas PDF yielded 75 of 75 rows with a
 
 Kendra acceptance check. The parser now prints percentage coverage and lists the name, state, and pincode of every unresolved row. The parser tests passed. A production-bundle DOM harness simulated denied geolocation and entered Pune pincode 411001. It showed the five nearest synthetic rows from six candidates, with approximate distances and directions links. The live map and nationwide coverage remain unverified without the official coordinate file.
 
+Pages build check. An isolated checkout-style staging directory built the fictional index, Go WASM, runtime, and Vite assets with the `/genericmatch/` base. The resulting artifact included the compressed fixture index. GitHub confirmed that the repository's Pages publishing source is set to GitHub Actions. The workflow runs on pushes to `main`.
+
 ## Links
 
 - [Parser tests](../../data/scripts/test_parse_janaushadhi.py)

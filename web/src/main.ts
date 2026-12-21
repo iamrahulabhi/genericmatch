@@ -2,6 +2,7 @@ import './style.css'
 import type { Hit, MatchResult, PriceSource, Reply, Request } from './protocol'
 import { setupPrescription } from './prescription'
 import { setupLocator } from './locator'
+import { showSourceCredits } from './source-credits'
 
 const form = document.querySelector<HTMLFormElement>('#search-form')!
 const input = document.querySelector<HTMLInputElement>('#brand-search')!
@@ -58,7 +59,14 @@ function send(message: Request) {
 }
 
 const prescription = setupPrescription(send, amount)
-setupLocator()
+showSourceCredits()
+if (import.meta.env.VITE_CATALOGUE_MODE === 'demo') {
+  document.getElementById('demo-notice')!.hidden = false
+  document.getElementById('locator')!.hidden = true
+  input.placeholder = 'e.g. Example 20 Tablet'
+} else {
+  setupLocator()
+}
 
 function confirmBrand(name: string) {
   revision++
