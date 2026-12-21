@@ -1,4 +1,5 @@
 import './style.css'
+import { showSourceCredits } from './source-credits'
 import type { Hit, MatchResult, PriceSource, Reply, Request } from './protocol'
 import { setupPrescription } from './prescription'
 import { setupLocator } from './locator'
@@ -58,7 +59,6 @@ function send(message: Request) {
 }
 
 const prescription = setupPrescription(send, amount)
-setupLocator()
 
 function confirmBrand(name: string) {
   revision++
@@ -134,6 +134,15 @@ function receive({ data }: MessageEvent<Reply>) {
     }
     status.textContent = data.message
   }
+}
+
+showSourceCredits()
+if (import.meta.env.VITE_CATALOGUE_MODE === 'demo') {
+  document.getElementById('demo-notice')!.hidden = false
+  input.placeholder = 'e.g. Example 20 Tablet'
+} else {
+  document.getElementById('locator-panel')!.hidden = false
+  setupLocator()
 }
 
 input.addEventListener('input', queueSearch)

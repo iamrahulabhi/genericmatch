@@ -17,6 +17,7 @@
     <section class="search-section" aria-labelledby="heading">
       <h1>Find an exact generic match.</h1>
       <p class="intro">Search for a branded medicine and compare it with the Jan Aushadhi catalogue.</p>
+      <p id="demo-notice" class="status" hidden>This demo uses fictional catalogue entries and prices. Try Example 20 Tablet.</p>
       <form id="search-form" role="search">
         <label for="brand-search">Brand name</label>
         <div class="search-field">
@@ -64,7 +65,7 @@
         <p class="advice">Confirm with your doctor or pharmacist before switching.</p>
       </section>
     </details>
-    <details class="prescription locator">
+    <details class="prescription locator" id="locator-panel" hidden>
       <summary>Find a nearby Jan Aushadhi Kendra</summary>
       <p class="intro">Use your location or enter a six-digit pincode.</p>
       <button type="button" class="location-button" id="locate-device">Use my location</button>
@@ -84,6 +85,13 @@
       <p class="privacy">Map tiles load from OpenStreetMap after a lookup. Directions open an external map.</p>
     </details>
   </main>
+  <footer class="site-footer">
+    <div class="frame">
+      <h2>Catalogue sources and dates</h2>
+      <ul id="source-credits"></ul>
+      <p>Credit for eligible open government datasets on data.gov.in goes to the respective publishers under the <a href="https://www.meity.gov.in/static/uploads/2024/02/Gazette-Notification_OpenDataLicense_13.02.2017.pdf#page=3">Government Open Data License – India (GODL-India)</a>.</p>
+    </div>
+  </footer>
   <script type="module" src="./src/main.ts"></script>
 </body>
 </html>

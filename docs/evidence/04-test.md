@@ -48,6 +48,12 @@ Kendra locator check. The historical PMBI Diwas PDF yielded 75 of 75 rows with a
 
 Kendra acceptance check. The parser now prints percentage coverage and lists the name, state, and pincode of every unresolved row. The parser tests passed. A production-bundle DOM harness simulated denied geolocation and entered Pune pincode 411001. It showed the five nearest synthetic rows from six candidates, with approximate distances and directions links. The live map and nationwide coverage remain unverified without the official coordinate file.
 
+Pages build check. An isolated checkout-style staging directory built the fictional index, Go WASM, runtime, and Vite assets with the `/genericmatch/` base. The resulting artifact included the compressed fixture index. GitHub confirmed that the repository's Pages publishing source is set to GitHub Actions. The workflow runs on pushes to `main`.
+
+Accuracy normalization check. The golden CSV in the workspace and on GitHub main contained 50 rows. The baseline reported 46 correct and four misses, all caused by brand records omitting a documented salt. The four corrections were limited to the verified products and tested individually. A strict rerun reported 50 correct, zero wrong, zero missed and zero unsafe. The Go suite passed and WASM rebuilt. The golden CSV was unchanged.
+
+The prescription branch merge with `main` passed the Go suite, all 14 Python tests, all three web distance tests, and the three strict accuracy fixtures. WASM rebuilt and the production demo build emitted assets under `/genericmatch/`.
+
 ## Links
 
 - [Parser tests](../../data/scripts/test_parse_janaushadhi.py)
