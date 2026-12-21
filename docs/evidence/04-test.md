@@ -44,6 +44,8 @@ Result and request check. The production UI harness passed the matched and unmat
 
 Pages build check. An isolated checkout-style staging directory built the fictional index, Go WASM, runtime, and Vite assets with the `/genericmatch/` base. The resulting artifact included the compressed fixture index. GitHub confirmed that the repository's Pages publishing source is set to GitHub Actions. The workflow runs on pushes to `main`.
 
+Accuracy normalization check. The golden CSV in the workspace and on GitHub main contained 50 rows. The baseline reported 46 correct and four misses, all caused by brand records omitting a documented salt. The four corrections were limited to the verified products and tested individually. A strict rerun reported 50 correct, zero wrong, zero missed and zero unsafe. The Go suite passed and WASM rebuilt. The golden CSV was unchanged.
+
 ## Links
 
 - [Parser tests](../../data/scripts/test_parse_janaushadhi.py)
