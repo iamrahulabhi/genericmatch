@@ -64,6 +64,25 @@
         <p class="advice">Confirm with your doctor or pharmacist before switching.</p>
       </section>
     </details>
+    <details class="prescription locator">
+      <summary>Find a nearby Jan Aushadhi Kendra</summary>
+      <p class="intro">Use your location or enter a six-digit pincode.</p>
+      <button type="button" class="location-button" id="locate-device">Use my location</button>
+      <form id="locator-form">
+        <label for="locator-pin">Pincode</label>
+        <div class="locator-input">
+          <input id="locator-pin" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" pattern="[1-9][0-9]{5}" required placeholder="e.g. 110001">
+          <button type="submit" class="location-button">Find Kendras</button>
+        </div>
+      </form>
+      <p class="status" id="locator-status" role="status"></p>
+      <div id="locator-results" hidden>
+        <div id="kendra-map" aria-label="Map of nearby Jan Aushadhi Kendras"></div>
+        <p class="status">Distances are straight-line estimates. Approximate pins show a pincode centre.</p>
+        <ol id="kendra-list" class="kendra-list" aria-label="Nearest Kendras"></ol>
+      </div>
+      <p class="privacy">Map tiles load from OpenStreetMap after a lookup. Directions open an external map.</p>
+    </details>
   </main>
   <script type="module" src="./src/main.ts"></script>
 </body>

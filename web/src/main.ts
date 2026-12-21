@@ -1,6 +1,7 @@
 import './style.css'
 import type { Hit, MatchResult, PriceSource, Reply, Request } from './protocol'
 import { setupPrescription } from './prescription'
+import { setupLocator } from './locator'
 
 const form = document.querySelector<HTMLFormElement>('#search-form')!
 const input = document.querySelector<HTMLInputElement>('#brand-search')!
@@ -57,6 +58,7 @@ function send(message: Request) {
 }
 
 const prescription = setupPrescription(send, amount)
+setupLocator()
 
 function confirmBrand(name: string) {
   revision++
