@@ -29,6 +29,11 @@ function clearSuggestions() {
 function showResult(result: MatchResult) {
   put('result-brand', result.brand)
   put('reason', result.reason)
+  const ceiling = document.getElementById('ceiling-warning')!
+  ceiling.hidden = !result.ceiling
+  ceiling.textContent = result.ceiling
+    ? `Priced above the government ceiling (catalogue comparison). NPPA ceiling: ${amount(result.ceiling.ceiling_price_paise)} per ${result.ceiling.unit}, excluding applicable GST. Order dated ${result.ceiling.source_date}. Check the latest order and applicable tax before relying on this comparison.`
+    : ''
   matched.hidden = !result.matched
   if (result.matched) {
     put('composition', result.composition ?? '')

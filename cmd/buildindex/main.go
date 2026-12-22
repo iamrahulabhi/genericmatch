@@ -3,6 +3,7 @@ package main
 import (
 	"flag"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 
@@ -13,16 +14,17 @@ func main() {
 	brands := flag.String("brands", "data/processed/brands.json", "brand catalogue JSON")
 	generics := flag.String("generics", "data/processed/janaushadhi.json", "Jan Aushadhi catalogue JSON")
 	sources := flag.String("sources", "data/sources.json", "catalogue provenance JSON")
+	ceilings := flag.String("ceilings", "", "optional local NPPA ceiling prices JSON")
 	output := flag.String("out", "data/processed/index.json", "combined index output")
 	flag.Parse()
-	if err := build(*output, *brands, *generics, *sources); err != nil {
+	if err := build(*output, *brands, *generics, *sources, *ceilings); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
 	fmt.Printf("Wrote %s\n", *output)
 }
 
-func build(output, brands, generics, sources string) error {
+func build(output, brands, generics, sources, ceilings string) error {
 	inputs := make([]*os.File, 0, 3)
 	for _, path := range []string{brands, generics, sources} {
 		file, err := os.Open(path)
@@ -42,7 +44,16 @@ func build(output, brands, generics, sources string) error {
 	}
 	defer os.Remove(temp.Name())
 	defer temp.Close()
-	if err := catalog.BuildIndex(temp, inputs[0], inputs[1], inputs[2]); err != nil {
+	var ceilingInput io.Reader
+	if ceilings != "" {
+		file, err := os.Open(ceilings)
+		if err != nil {
+			return err
+		}
+		defer file.Close()
+		ceilingInput = file
+	}
+	if err := catalog.BuildIndexWithCeilings(temp, inputs[0], inputs[1], inputs[2], ceilingInput); err != nil {
 		return err
 	}
 	if err := temp.Close(); err != nil {
