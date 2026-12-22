@@ -25,10 +25,16 @@ type indexFile struct {
 	Brands   []BrandRow             `json:"brands"`
 	Generics []engine.CatalogueRow  `json:"generics"`
 	Sources  map[string]PriceSource `json:"sources"`
+	Ceilings *ceilingIndex          `json:"ceilings,omitempty"`
 }
 
 // BuildIndex writes the catalogue fields consumed by the browser.
 func BuildIndex(out io.Writer, brands, generics, sources io.Reader) error {
+	return BuildIndexWithCeilings(out, brands, generics, sources, nil)
+}
+
+// BuildIndexWithCeilings optionally adds compiled NPPA ceilings to the browser index.
+func BuildIndexWithCeilings(out io.Writer, brands, generics, sources, ceilings io.Reader) error {
 	data := indexFile{Version: indexVersion}
 	if err := decodeJSON(brands, &data.Brands); err != nil {
 		return fmt.Errorf("read brands JSON: %w", err)
@@ -45,6 +51,13 @@ func BuildIndex(out io.Writer, brands, generics, sources io.Reader) error {
 	if _, err := engine.NewMatcherFromRows(data.Generics); err != nil {
 		return err
 	}
+	if ceilings != nil {
+		var err error
+		data.Ceilings, err = readCeilings(ceilings)
+		if err != nil {
+			return err
+		}
+	}
 	return json.NewEncoder(out).Encode(data)
 }
 
@@ -53,6 +66,7 @@ type BrowserIndex struct {
 	brands     map[string][]BrandRow
 	matcher    *engine.Matcher
 	sources    map[string]PriceSource
+	ceilings   *ceilingIndex
 	searchOnce sync.Once
 	search     *engine.SearchIndex
 }
@@ -90,24 +104,28 @@ func LoadIndex(input io.Reader) (*BrowserIndex, error) {
 		name := BrandName(row.Name)
 		brands[name] = append(brands[name], row)
 	}
-	return &BrowserIndex{brands: brands, matcher: matcher, sources: data.Sources}, nil
+	if data.Ceilings != nil && !data.Ceilings.validSource() {
+		return nil, errors.New("invalid ceiling price source")
+	}
+	return &BrowserIndex{brands: brands, matcher: matcher, sources: data.Sources, ceilings: data.Ceilings}, nil
 }
 
 // BrowserMatch contains the catalogue result and both price sources.
 type BrowserMatch struct {
-	Matched            bool         `json:"matched"`
-	Brand              string       `json:"brand"`
-	Composition        string       `json:"composition,omitempty"`
-	Generic            string       `json:"generic,omitempty"`
-	DrugCode           string       `json:"drug_code,omitempty"`
-	BrandPack          string       `json:"brand_pack,omitempty"`
-	GenericPack        string       `json:"generic_pack,omitempty"`
-	BrandPricePaise    *int64       `json:"brand_price_paise,omitempty"`
-	GenericPricePaise  *int64       `json:"generic_price_paise,omitempty"`
-	SavingsPaise       *int64       `json:"savings_per_brand_pack_paise,omitempty"`
-	BrandPriceSource   *PriceSource `json:"brand_price_source,omitempty"`
-	GenericPriceSource *PriceSource `json:"generic_price_source,omitempty"`
-	Reason             string       `json:"reason"`
+	Matched            bool          `json:"matched"`
+	Brand              string        `json:"brand"`
+	Composition        string        `json:"composition,omitempty"`
+	Generic            string        `json:"generic,omitempty"`
+	DrugCode           string        `json:"drug_code,omitempty"`
+	BrandPack          string        `json:"brand_pack,omitempty"`
+	GenericPack        string        `json:"generic_pack,omitempty"`
+	BrandPricePaise    *int64        `json:"brand_price_paise,omitempty"`
+	GenericPricePaise  *int64        `json:"generic_price_paise,omitempty"`
+	SavingsPaise       *int64        `json:"savings_per_brand_pack_paise,omitempty"`
+	BrandPriceSource   *PriceSource  `json:"brand_price_source,omitempty"`
+	GenericPriceSource *PriceSource  `json:"generic_price_source,omitempty"`
+	Reason             string        `json:"reason"`
+	Ceiling            *ceilingAlert `json:"ceiling,omitempty"`
 }
 
 func (index *BrowserIndex) Match(name string) BrowserMatch {
@@ -117,6 +135,7 @@ func (index *BrowserIndex) Match(name string) BrowserMatch {
 		return result
 	}
 	result.Brand, result.Composition = brand.Name, brand.Composition
+	result.Ceiling = index.ceilings.aboveCeiling(brand.Product)
 	match, ok := index.matcher.Match(brand.Product)
 	if !ok {
 		return result

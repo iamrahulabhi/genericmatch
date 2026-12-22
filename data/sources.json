@@ -1,4 +1,15 @@
 {
+  "nppa": {
+    "publisher": "National Pharmaceutical Pricing Authority",
+    "source_url": "https://nppa.gov.in/storage/uploads/tender/0fd8be342c35d5a46a13b281cadc5e4f.pdf",
+    "last_updated": "2026-03-25",
+    "effective_date": "2026-04-01",
+    "download_date": "2026-12-22",
+    "local_pdf_sha256": "8c974127f5518cf2a31eb1a7ea69fefa4fbb161ea3a58823e9a5d2587bf7897c",
+    "table_rows": 767,
+    "redistribution_permissions": "unverified",
+    "price_unit": "paise"
+  },
   "janaushadhi": {
     "publisher": "Pharmaceuticals & Medical Devices Bureau of India (PMBI)",
     "source_url": "https://janaushadhi.gov.in/product-portfolio/product-view-list",

@@ -32,3 +32,11 @@ make build-wasm
 ```
 
 The parser retains listed store coordinates. For stores without coordinates it uses the mean of distinct valid postal coordinates for the pincode. Locations without either source remain in the JSON and count toward the missing-coordinate total. The local web build copies both generated JSON files. [PMBI directory](https://janaushadhi.gov.in/near-by-kendra/) · [India Post pincode resource](https://data.gov.in/resource/all-india-pincode-directory-till-last-month)
+
+## NPPA ceiling price snapshot
+
+The local NPPA file is S.O. 1575(E), issued March 25, 2026 and effective April 1, 2026. Its published ceilings exclude applicable GST. [Official Gazette order](https://nppa.gov.in/storage/uploads/tender/0fd8be342c35d5a46a13b281cadc5e4f.pdf)
+
+With the PDF saved as `data/raw/nppa.pdf`, run `python data/scripts/parse_nppa.py`, then `go run ./cmd/buildindex -ceilings data/processed/ceiling_prices.json` and `make build-wasm`. The script checks the registered PDF hash and row count in [sources.json](../data/sources.json).
+
+The browser compares pack prices against a dated ceiling only for exact tablet and capsule keys with comparable count units. The comparison uses catalogue prices and the published pre-GST ceiling. It cannot establish a current legal price or overcharge. The Pages workflow builds without these local price records while redistribution permission is unverified.
