@@ -54,6 +54,8 @@ Accuracy normalization check. The golden CSV in the workspace and on GitHub main
 
 The prescription branch merge with `main` passed the Go suite, all 14 Python tests, all three web distance tests, and the three strict accuracy fixtures. WASM rebuilt and the production demo build emitted assets under `/genericmatch/`.
 
+Privacy and safety check. Headless Chrome ran both production builds with fictional catalogue data. Search, matched and unmatched results, and prescription estimates used local files and left the URL unchanged. All three result states showed the safety reminder. The demo showed fixture provenance and issued zero tile requests. The local locator requested two local data files and made nine intercepted OpenStreetMap tile requests after a pincode lookup. The pincode was absent from the request URLs. Both builds opened the About page from the project base path, and the exercised result flows triggered zero CSP violations. The build audit rejected a test domain inside a gzip catalogue.
+
 ## Links
 
 - [Parser tests](../../data/scripts/test_parse_janaushadhi.py)

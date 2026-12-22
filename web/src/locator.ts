@@ -21,7 +21,9 @@ export function setupLocator() {
   })
 
   async function loadJSON<T>(file: string): Promise<T> {
-    const response = await fetch(new URL(import.meta.env.BASE_URL + file, document.baseURI))
+    const response = await fetch(new URL(import.meta.env.BASE_URL + file, document.baseURI), {
+      mode: 'same-origin', redirect: 'error',
+    })
     if (!response.ok) throw new Error('The local Kendra locator files could not be loaded.')
     return response.json()
   }
@@ -71,7 +73,7 @@ export function setupLocator() {
       markers = leaflet.layerGroup().addTo(map)
       leaflet.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+        attribution: '&copy; <a rel="noreferrer" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
       }).addTo(map)
     }
     markers.clearLayers()
