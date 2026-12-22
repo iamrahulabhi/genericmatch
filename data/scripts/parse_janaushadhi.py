@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+import csv
 from datetime import date
 import json
 from pathlib import Path
@@ -78,6 +79,13 @@ def parse_pdf(path):
         )
 
 
+def parse_input(path):
+    if path.suffix.lower() == ".csv":
+        with path.open(encoding="utf-8-sig", newline="") as source:
+            return parse_rows(csv.reader(source, strict=True))
+    return parse_pdf(path)
+
+
 def summarize(rows):
     codes = Counter(row["drug_code"] for row in rows if row["drug_code"])
     missing = sum(any(value is None or value == "" for value in row.values()) for row in rows)
@@ -90,17 +98,25 @@ def write_json(path, value):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, default=INPUT, help="Official PMBI PDF or CSV")
+    parser.add_argument("--available-only", action="store_true", help="Exclude PMBI entries under process (zero MRP)")
     parser.add_argument("--source-url", help="URL used to obtain the local PDF")
     parser.add_argument("--download-date", type=date.fromisoformat, help="Actual download date (YYYY-MM-DD)")
     args = parser.parse_args()
     if bool(args.source_url) != bool(args.download_date):
         parser.error("--source-url and --download-date must be supplied together")
-    if not INPUT.is_file():
-        parser.exit(1, f"Input PDF not found: {INPUT}\n")
+    if not args.input.is_file():
+        parser.exit(1, f"Input not found: {args.input}\n")
 
-    rows = parse_pdf(INPUT)
+    rows = parse_input(args.input)
     if not rows:
-        parser.exit(1, "No catalogue rows found. Check that the PDF has a selectable table.\n")
+        parser.exit(1, "No catalogue rows found. Check the PDF table or CSV headings.\n")
+    total, missing, duplicates = summarize(rows)
+    if args.available_only:
+        if missing or duplicates or any(not re.fullmatch(r"[0-9]+", row["drug_code"]) for row in rows):
+            parser.exit(1, "Invalid catalogue: missing fields, invalid codes or duplicate drug codes.\n")
+        rows = [row for row in rows if row["mrp"] != 0]
+        print(f"Zero-MRP entries under process excluded: {total - len(rows)}")
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     write_json(OUTPUT, rows)
     if args.source_url:
@@ -110,7 +126,6 @@ def main():
         )
         write_json(SOURCES, sources)
 
-    total, missing, duplicates = summarize(rows)
     print(f"Total rows: {total}")
     print(f"Rows with any missing field: {missing}")
     print(f"Duplicate drug codes: {len(duplicates)} ({', '.join(duplicates) or 'none'})")
