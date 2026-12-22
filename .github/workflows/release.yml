@@ -21,8 +21,8 @@ jobs:
           cache: false
       - name: Verify the embedded public fixture
         run: |
-          go generate ./cmd/genericmatch
-          git diff --exit-code -- cmd/genericmatch/index.json
+          go run ./cmd/buildindex -brands testdata/ci/brands.json -generics testdata/ci/janaushadhi.json -sources testdata/ci/sources.json -out "$RUNNER_TEMP/release-index.json"
+          cmp "$RUNNER_TEMP/release-index.json" cmd/genericmatch/index.json
           go test ./...
       - name: Build and publish release archives
         uses: goreleaser/goreleaser-action@v7
