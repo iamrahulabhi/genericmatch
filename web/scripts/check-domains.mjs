@@ -19,6 +19,10 @@ const allowedDomains = new Set([
   'www.w3.org', // SVG namespace.
 ])
 
+const wasmHeader = Buffer.from([0, 97, 115, 109, 1, 0, 0, 0])
+// Go 1.27 embeds this literal in a GODEBUG diagnostic in runtime/proc.go.
+const goRuntimeDiagnosticURL = 'https://go.dev/doc/godebug#go-1'
+
 export function unexpectedDomains(contents) {
   const text = contents
     .replace(/\\u00(2f|3a)|\\x(2f|3a)/gi, (_, unicode, hex) =>
@@ -50,7 +54,11 @@ export function auditDirectory(root) {
       } else if (entry.isFile()) {
         const bytes = readFileSync(path)
         const data = basename(path).endsWith('.gz') ? gunzipSync(bytes) : bytes
-        for (const host of unexpectedDomains(data.toString('utf8'))) {
+        const contents = data.toString('utf8')
+        const audited = /\.wasm(?:\.gz)?$/.test(path) && data.subarray(0, wasmHeader.length).equals(wasmHeader)
+          ? contents.replaceAll(goRuntimeDiagnosticURL, '')
+          : contents
+        for (const host of unexpectedDomains(audited)) {
           problems.push(`${path}: ${host}`)
         }
       } else {

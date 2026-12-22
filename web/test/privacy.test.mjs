@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
 import { test } from 'node:test'
-import { unexpectedDomains } from '../scripts/check-domains.mjs'
+import { auditDirectory, unexpectedDomains } from '../scripts/check-domains.mjs'
 
 test('permits local assets and known attribution links; identifies unlisted hosts', () => {
   const cases = [
@@ -33,6 +33,24 @@ test('fails the build check for an unlisted domain in a compressed catalogue', t
   const rejected = run()
   assert.equal(rejected.status, 1)
   assert.match(rejected.stderr, /index\.json\.gz: unreviewed\.example/)
+})
+
+test('accepts the Go runtime diagnostic only in WASM and still audits every other URL', t => {
+  const root = mkdtempSync(join(tmpdir(), 'genericmatch-wasm-audit-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const runtimeDiagnostic = 'https://go.dev/doc/godebug#go-1'
+  const header = Buffer.from([0, 97, 115, 109, 1, 0, 0, 0])
+  const wasm = Buffer.concat([header, Buffer.from(runtimeDiagnostic + ' https://other.example/')])
+  writeFileSync(join(root, 'engine.wasm'), wasm)
+  writeFileSync(join(root, 'engine.wasm.gz'), gzipSync(wasm))
+  writeFileSync(join(root, 'app.js'), runtimeDiagnostic)
+  writeFileSync(join(root, 'other.wasm'), runtimeDiagnostic)
+  assert.deepEqual(auditDirectory(root).sort(), [
+    join(root, 'app.js') + ': go.dev',
+    join(root, 'engine.wasm.gz') + ': other.example',
+    join(root, 'engine.wasm') + ': other.example',
+    join(root, 'other.wasm') + ': go.dev',
+  ].sort())
 })
 
 test('keeps medicine inputs out of native form submissions and safety outside match-only results', () => {

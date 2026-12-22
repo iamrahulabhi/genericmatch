@@ -56,7 +56,11 @@ The prescription branch merge with `main` passed the Go suite, all 14 Python tes
 
 Privacy and safety check. Headless Chrome ran both production builds with fictional catalogue data. Search, matched and unmatched results, and prescription estimates used local files and left the URL unchanged. All three result states showed the safety reminder. The demo showed fixture provenance and issued zero tile requests. The local locator requested two local data files and made nine intercepted OpenStreetMap tile requests after a pincode lookup. The pincode was absent from the request URLs. Both builds opened the About page from the project base path, and the exercised result flows triggered zero CSP violations. The build audit rejected a test domain inside a gzip catalogue.
 
+The privacy PR initially failed its build audit under Go 1.27.5. The binary contained the Go runtime's GODEBUG help URL. Rebuilding locally with the same compiler reproduced the rejection in both raw and gzipped WASM. The corrected audit passed against those assets. A regression test verifies that other URLs in WASM and the same Go URL in JavaScript still fail.
+
 ## Links
+
+- [Original privacy build failure](https://github.com/iamrahulabhi/genericmatch/actions/runs/50973168948)
 
 - [Parser tests](../../data/scripts/test_parse_janaushadhi.py)
 - [Golden cases](../../testdata/golden_matches.csv)
