@@ -54,7 +54,12 @@ Accuracy normalization check. The golden CSV in the workspace and on GitHub main
 
 The prescription branch merge with `main` passed the Go suite, all 14 Python tests, all three web distance tests, and the three strict accuracy fixtures. WASM rebuilt and the production demo build emitted assets under `/genericmatch/`.
 
+NPPA ceiling check. The official Gazette PDF yielded 767 rows and the browser index linked 347 distinct comparable keys. The Go suite passed with five dated Gazette examples and cases for exact price boundaries, strength, form, release, missing prices, pack units, and conflicting ceilings. All 19 Python tests passed. WASM rebuilt and the Vite build passed. The rebuilt WASM returned 205 paise per tablet for the Dolo 650 catalogue entry, 692 paise per tablet for Telma 40, and no ceiling for an unknown name.
+
 ## Links
+
+- [NPPA ceiling price extraction and local build](../data-sources.md#nppa-ceiling-price-snapshot)
+- [NPPA comparison tests](../../internal/catalog/ceilings_test.go)
 
 - [Parser tests](../../data/scripts/test_parse_janaushadhi.py)
 - [Golden cases](../../testdata/golden_matches.csv)

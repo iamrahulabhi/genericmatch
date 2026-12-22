@@ -23,6 +23,7 @@ export interface MatchResult {
   brand_price_source?: PriceSource
   generic_price_source?: PriceSource
   reason: string
+  ceiling?: { ceiling_price_paise: number; unit: string; source_date: string }
 }
 
 export interface PrescriptionItem {
