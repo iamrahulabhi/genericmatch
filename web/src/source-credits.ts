@@ -1,6 +1,6 @@
 interface Source {
   publisher: string
-  source_url: string
+  source_url?: string
   last_updated?: string | null
   download_date?: string | null
 }
@@ -12,6 +12,7 @@ const labels = [
   ['brands', 'A–Z Medicine Dataset of India'],
   ['kendras', 'Jan Aushadhi Kendra directory'],
   ['pincodes', 'All India Pincode Directory'],
+  ['nppa', 'NPPA ceiling price order'],
 ]
 
 export function showSourceCredits() {
@@ -20,13 +21,17 @@ export function showSourceCredits() {
     const source = __SOURCE_CREDITS__[key]
     if (!source) continue
     const item = document.createElement('li')
-    const link = document.createElement('a')
-    link.href = source.source_url
-    link.textContent = label
+    const name = document.createElement(source.source_url ? 'a' : 'strong')
+    if (source.source_url) {
+      name.setAttribute('href', source.source_url)
+      name.setAttribute('rel', 'noreferrer')
+    }
+    name.textContent = source.source_url ? label : source.publisher
     const details = document.createElement('span')
-    details.textContent = source.publisher + ' · Last updated: ' + (source.last_updated ?? 'not recorded') +
+    details.textContent = (source.source_url ? source.publisher + ' · ' : '') +
+      'Last updated: ' + (source.last_updated ?? 'not recorded') +
       (source.download_date ? ' · Retrieved ' + source.download_date : '')
-    item.append(link, details)
+    item.append(name, details)
     list.append(item)
   }
 }
