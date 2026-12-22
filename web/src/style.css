@@ -16,6 +16,10 @@ body { margin: 0; }
 .frame { width: min(100% - 2rem, 45rem); margin-inline: auto; }
 .site-header { background: #fff; border-bottom: 1px solid var(--line); }
 .brandmark { display: flex; align-items: center; gap: .65rem; min-height: 3.8rem; font-weight: 750; }
+.header-link { margin-inline-start: auto; color: var(--teal); }
+.about section { margin-block-start: 1.5rem; }
+.about p { margin-block-start: .65rem; }
+.about a { color: var(--teal); }
 .brand-icon { position: relative; width: 1.8rem; height: 1.8rem; border-radius: .55rem; background: var(--teal); }
 .brand-icon::before, .brand-icon::after { content: ''; position: absolute; inset: 50% auto auto 50%; translate: -50% -50%; width: .85rem; height: .15rem; border-radius: 1rem; background: #fff; }
 .brand-icon::after { rotate: 90deg; }

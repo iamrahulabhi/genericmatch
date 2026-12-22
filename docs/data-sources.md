@@ -33,12 +33,10 @@ make build-wasm
 
 The parser retains listed store coordinates. For stores without coordinates it uses the mean of distinct valid postal coordinates for the pincode. Locations without either source remain in the JSON and count toward the missing-coordinate total. The local web build copies both generated JSON files. [PMBI directory](https://janaushadhi.gov.in/near-by-kendra/) · [India Post pincode resource](https://data.gov.in/resource/all-india-pincode-directory-till-last-month)
 
-## Monthly catalogue refresh
+## NPPA ceiling price snapshot
 
-The workflow runs at 02:17 UTC on the first of the month and can also be run from the Actions tab on the default branch. Configure direct, publicly downloadable HTTPS file URLs in `data/sources.json` under `download_url`. The PMBI catalogue and Kendra directory accept PDF or CSV, with `download_format` defaulting to `pdf`. The pincode CSV must include latitude and longitude. The A–Z download may be a CSV or a ZIP with one CSV. When the NPPA parser is present, the workflow also checks its registered Gazette PDF.
+The local NPPA file is S.O. 1575(E), issued March 25, 2026 and effective April 1, 2026. Its published ceilings exclude applicable GST. [Official Gazette order](https://nppa.gov.in/storage/uploads/tender/0fd8be342c35d5a46a13b281cadc5e4f.pdf)
 
-Record verified redistribution terms for each source and set `redistribution_approved` to `true` only after confirming permission for the processed data and diff summary. Each run records download dates and SHA-256 hashes. Raw downloads stay under `data/raw/`. GitHub Actions must have permission to create pull requests. [GitHub repository workflow permissions](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#preventing-github-actions-from-creating-or-approving-pull-requests)
+With the PDF saved as `data/raw/nppa.pdf`, run `python data/scripts/parse_nppa.py`, then `go run ./cmd/buildindex -ceilings data/processed/ceiling_prices.json` and `make build-wasm`. The script checks the registered PDF hash and row count in [sources.json](../data/sources.json).
 
-`python data/scripts/diff.py` compares the new catalogue with `HEAD` by drug code and reports old and new MRP in paise. Use `--base <commit>` or `--old <file>` for a different baseline. When there is no committed snapshot, the workflow labels the first authorized refresh as the initial baseline. The PR body lists counts plus up to ten entries per category. Run the script without `--limit` for all entries.
-
-The monthly catalogue excludes explicit zero MRPs, which PMBI labels as products under process. Missing or malformed MRPs fail validation. [PMBI product list](https://janaushadhi.gov.in/product-portfolio/product-view-list)
+The browser compares pack prices against a dated ceiling only for exact tablet and capsule keys with comparable count units. The comparison uses catalogue prices and the published pre-GST ceiling. It cannot establish a current legal price or overcharge. The Pages workflow builds without these local price records while redistribution permission is unverified.

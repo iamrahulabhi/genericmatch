@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite",
     "test": "node --experimental-strip-types --test test/*.test.mjs",
-    "build": "tsc --noEmit && vite build"
+    "build": "tsc --noEmit && vite build && node scripts/check-domains.mjs"
   },
   "devDependencies": {
     "@types/leaflet": "^1.9.21",

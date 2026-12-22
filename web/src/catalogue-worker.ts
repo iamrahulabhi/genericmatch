@@ -18,7 +18,7 @@ const worker = globalThis as unknown as {
 }
 
 async function compressedAsset(base: string, file: string, contentType: string) {
-  const response = await fetch(new URL(file, base))
+  const response = await fetch(new URL(file, base), { mode: 'same-origin', redirect: 'error' })
   if (!response.ok || !response.body) throw new Error('Could not load the local catalogue assets.')
   return new Response(response.body.pipeThrough(new DecompressionStream('gzip')), {
     headers: { 'Content-Type': contentType }
@@ -32,6 +32,9 @@ function parse<T>(value: string): T {
 }
 
 async function load(base: string) {
+  if (new URL(base).origin !== globalThis.location.origin) {
+    throw new Error('The catalogue must be loaded from this site.')
+  }
   const runtimeURL = new URL('wasm_exec.js', base).href
   const [, module, catalogue] = await Promise.all([
     import(/* @vite-ignore */ runtimeURL),
