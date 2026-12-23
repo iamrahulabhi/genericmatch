@@ -59,6 +59,7 @@
       <p id="reason" class="reason"></p>
       <p id="ceiling-warning" class="advice" hidden></p>
       <p class="advice">Confirm with your doctor or pharmacist before switching.</p>
+      <button type="button" class="location-button export-action" id="show-single-pharmacist" hidden>Show to pharmacist</button>
     </section>
     <details class="prescription">
       <summary>Prescription mode</summary>
@@ -77,6 +78,12 @@
         <p id="estimate-coverage" class="reason"></p>
         <p id="estimate-sources" class="status"></p>
         <p class="advice">Confirm with your doctor or pharmacist before switching.</p>
+        <div class="report-actions">
+          <button type="button" class="location-button" id="show-prescription-pharmacist" hidden>Show to pharmacist</button>
+          <button type="button" class="location-button" id="print-savings" disabled>Print savings report</button>
+          <button type="button" class="location-button" id="share-savings" disabled>Share savings image</button>
+        </div>
+        <p class="status" id="share-status" role="status"></p>
       </section>
     </details>
     <details class="prescription" id="family-panel">
@@ -143,6 +150,27 @@
       <p class="privacy">The lookup runs on this device. OpenStreetMap receives map tile requests for the displayed area. Directions open Google Maps with the selected Kendra as the destination.</p>
     </details>
   </main>
+  <dialog id="pharmacist-view" aria-labelledby="pharmacist-title">
+    <div class="pharmacist-header">
+      <h2 id="pharmacist-title">Show to pharmacist</h2>
+      <button type="button" class="location-button" id="close-pharmacist">Close</button>
+    </div>
+    <p class="status" id="pharmacist-coverage"></p>
+    <ol id="pharmacist-medicines"></ol>
+    <p class="advice">Confirm with your doctor or pharmacist before switching.</p>
+  </dialog>
+  <section id="savings-print" aria-label="Printable savings report" hidden>
+    <h1>GenericMatch savings report</h1>
+    <p id="print-date"></p>
+    <dl>
+      <div><dt>Estimated monthly savings</dt><dd id="print-savings-amount"></dd></div>
+      <div><dt>Monthly branded cost</dt><dd id="print-brand"></dd></div>
+      <div><dt>Monthly generic cost</dt><dd id="print-generic"></dd></div>
+    </dl>
+    <p id="print-coverage"></p>
+    <p id="print-sources"></p>
+    <p>Confirm with your doctor or pharmacist before switching.</p>
+  </section>
   <footer class="site-footer">
     <div class="frame">
       <h2 id="catalogue-sources">Catalogue sources and dates</h2>

@@ -1,5 +1,7 @@
 ﻿import type { PrescriptionEstimate, PriceSource, Reply, Request } from './protocol'
 
+import { setupPrescriptionActions } from './result-actions'
+
 type EditableRow = { brand: string; daily: HTMLInputElement; status: HTMLElement }
 
 export function setupPrescription(send: (message: Request) => void, amount: (paise?: number) => string) {
@@ -7,6 +9,7 @@ export function setupPrescription(send: (message: Request) => void, amount: (pai
   const rowList = document.getElementById('prescription-rows')!
   const status = document.getElementById('prescription-status')!
   const summary = document.getElementById('prescription-summary')!
+  const setActions = setupPrescriptionActions(amount)
   let rows: EditableRow[] = []
   let ready = false
   let failed = false
@@ -17,6 +20,7 @@ export function setupPrescription(send: (message: Request) => void, amount: (pai
     const id = ++revision
     window.clearTimeout(timer)
     summary.hidden = true
+    setActions()
     for (const row of rows) row.status.textContent = ''
     if (failed) return
     if (!rows.length) {
@@ -92,6 +96,7 @@ export function setupPrescription(send: (message: Request) => void, amount: (pai
     put('estimate-sources', hasCosts ? sourceLabel(estimate.sources.brands) + ' · ' + sourceLabel(estimate.sources.janaushadhi) : '')
     status.textContent = ''
     summary.hidden = false
+    setActions(estimate)
   }
 
   text.addEventListener('input', updateRows)

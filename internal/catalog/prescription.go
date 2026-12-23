@@ -18,6 +18,7 @@ type PrescriptionRow struct {
 	Status        string              `json:"status"`
 	Ingredients   []string            `json:"ingredients,omitempty"`
 	TabletsInPack int                 `json:"tablets_in_pack,omitempty"`
+	Pharmacist    *PharmacistMedicine `json:"pharmacist,omitempty"`
 }
 
 type PrescriptionEstimate struct {
@@ -62,6 +63,7 @@ func (index *BrowserIndex) EstimatePrescription(items []PrescriptionItem) (Presc
 		if match, ok := index.matcher.Match(brand.Product); brand.Issue == "" && ok {
 			row.Brand = brand.Name
 			row.Matched = true
+			row.Pharmacist = pharmacistMedicine(match)
 			row.Status = "Exact catalogue match. Enter tablets per day to estimate costs."
 			result.ExactMatches++
 			if strings.TrimSpace(item.TabletsPerDay) != "" {

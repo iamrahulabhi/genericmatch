@@ -38,6 +38,13 @@ func TestBrowserIndex(t *testing.T) {
 		estimate.Monthly.SavingsPaise != 38101 || estimate.Rows[1].Costs != nil || estimate.Rows[2].Matched {
 		t.Fatalf("unexpected prescription estimate: %#v, %v", estimate, err)
 	}
+	pharmacist := estimate.Rows[1].Pharmacist
+	if pharmacist == nil || pharmacist.DrugCode != "39" || pharmacist.Form != "tablet" ||
+		len(pharmacist.Ingredients) != 2 || pharmacist.Ingredients[0].Strength != 500 ||
+		pharmacist.Ingredients[1].Strength != 125 || index.Match("Augmentin 625").Pharmacist == nil ||
+		estimate.Rows[2].Pharmacist != nil {
+		t.Fatalf("unexpected pharmacist details: %+v", pharmacist)
+	}
 	tests := []struct{ name, code string }{
 		{"Augmentin 625", "39"}, {"augmentin 625 duo tablet", "39"}, {"Augmentin 62", ""}, {"Example Tablet", ""},
 	}

@@ -112,20 +112,21 @@ func LoadIndex(input io.Reader) (*BrowserIndex, error) {
 
 // BrowserMatch contains the catalogue result and both price sources.
 type BrowserMatch struct {
-	Matched            bool          `json:"matched"`
-	Brand              string        `json:"brand"`
-	Composition        string        `json:"composition,omitempty"`
-	Generic            string        `json:"generic,omitempty"`
-	DrugCode           string        `json:"drug_code,omitempty"`
-	BrandPack          string        `json:"brand_pack,omitempty"`
-	GenericPack        string        `json:"generic_pack,omitempty"`
-	BrandPricePaise    *int64        `json:"brand_price_paise,omitempty"`
-	GenericPricePaise  *int64        `json:"generic_price_paise,omitempty"`
-	SavingsPaise       *int64        `json:"savings_per_brand_pack_paise,omitempty"`
-	BrandPriceSource   *PriceSource  `json:"brand_price_source,omitempty"`
-	GenericPriceSource *PriceSource  `json:"generic_price_source,omitempty"`
-	Reason             string        `json:"reason"`
-	Ceiling            *ceilingAlert `json:"ceiling,omitempty"`
+	Matched            bool                `json:"matched"`
+	Brand              string              `json:"brand"`
+	Composition        string              `json:"composition,omitempty"`
+	Generic            string              `json:"generic,omitempty"`
+	DrugCode           string              `json:"drug_code,omitempty"`
+	BrandPack          string              `json:"brand_pack,omitempty"`
+	GenericPack        string              `json:"generic_pack,omitempty"`
+	BrandPricePaise    *int64              `json:"brand_price_paise,omitempty"`
+	GenericPricePaise  *int64              `json:"generic_price_paise,omitempty"`
+	SavingsPaise       *int64              `json:"savings_per_brand_pack_paise,omitempty"`
+	BrandPriceSource   *PriceSource        `json:"brand_price_source,omitempty"`
+	GenericPriceSource *PriceSource        `json:"generic_price_source,omitempty"`
+	Reason             string              `json:"reason"`
+	Ceiling            *ceilingAlert       `json:"ceiling,omitempty"`
+	Pharmacist         *PharmacistMedicine `json:"pharmacist,omitempty"`
 }
 
 // Lookup returns the exact brand record and generic match, if present.
@@ -163,6 +164,7 @@ func (index *BrowserIndex) Match(name string) BrowserMatch {
 		return result
 	}
 	result.Matched, result.Generic, result.DrugCode = true, match.Generic, match.DrugCode
+	result.Pharmacist = pharmacistMedicine(match)
 	result.GenericPack = match.GenericPackLabel
 	result.Reason = match.Reason
 	if match.GenericPricePaise != nil && *match.GenericPricePaise > 0 {

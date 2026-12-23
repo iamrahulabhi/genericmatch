@@ -33,6 +33,8 @@ Select **Scan** to take a photo on a compatible phone or upload a JPEG, PNG, or 
 
 Open **Prescription mode** to enter one brand per line or a comma-separated list. Enter tablets per day for any row you want to include in the estimate. A blank daily count still allows an exact catalogue match to be counted. The cost totals include rows with an exact tablet match, known pack prices and quantities, and a positive daily count. Estimates use 30 days per month and 365 days per year.
 
+Choose **Show to pharmacist** on a search result or prescription summary to see the matched generic name, strengths, form, and Jan Aushadhi drug code in large text. Once the prescription has a cost estimate, **Print savings report** prints a one-page cost summary. **Share savings image** opens your device's share menu when image sharing is supported and downloads a PNG otherwise. The image shows the monthly estimate and app URL without medicine names.
+
 Open **Family medicines** to add a member and save each medicine by exact catalogue brand, tablets per day, and pack start date. Enter the current tablet count when the pack differs from the catalogue or the count is unavailable. Refill estimates assume the supplied daily rate and the number of full days the pack can cover. Monthly brand and generic amounts compare the same medicines over 30 days and show how many were included. Shared verified ingredients are flagged within each member's list. Confirm with your doctor or pharmacist before switching.
 
 Family records stay in this browser's IndexedDB. **Export family list** downloads a JSON file containing the saved records. **Delete all family records** clears the browser's family list after confirmation. Exported files remain wherever you saved them.
