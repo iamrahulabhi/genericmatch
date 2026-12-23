@@ -61,8 +61,9 @@ Build the fictional catalogue and start the browser demo from the repository roo
 ```sh
 go run ./cmd/buildindex -brands testdata/ci/brands.json -generics testdata/ci/janaushadhi.json -sources testdata/ci/sources.json
 make build-wasm
-npm --prefix web install
-VITE_CATALOGUE_MODE=demo npm --prefix web run dev
+cd web
+npm install
+VITE_CATALOGUE_MODE=demo npm run dev
 ```
 
 In Windows PowerShell, run these commands instead. Windows can build WASM through Python without Make.
@@ -70,9 +71,10 @@ In Windows PowerShell, run these commands instead. Windows can build WASM throug
 ```powershell
 go run ./cmd/buildindex -brands testdata/ci/brands.json -generics testdata/ci/janaushadhi.json -sources testdata/ci/sources.json
 python data/scripts/build_wasm.py
-npm --prefix web install
+Set-Location web
+npm install
 $env:VITE_CATALOGUE_MODE = 'demo'
-npm --prefix web run dev
+npm run dev
 ```
 
 Open the local URL that Vite prints. Search for `Example 20 Tablet` to see a match or `Example 20 Tablet SR` to see an abstention. Press `Ctrl+C` in the terminal to stop the server.
