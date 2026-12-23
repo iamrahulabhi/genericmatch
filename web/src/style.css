@@ -16,6 +16,15 @@ body { margin: 0; }
 .frame { width: min(100% - 2rem, 45rem); margin-inline: auto; }
 .site-header { background: #fff; border-bottom: 1px solid var(--line); }
 .brandmark { display: flex; align-items: center; gap: .65rem; min-height: 3.8rem; font-weight: 750; }
+.family-member { margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--line); }
+.family-medicine { margin-top: .65rem; padding: .7rem; border: 1px solid var(--line); border-radius: .55rem; }
+.family-medicine label, #family-add label { display: block; margin-block: .5rem; }
+.family-medicine input, #family-add input { display: block; width: 100%; padding: .55rem; font: inherit; }
+.family-actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .65rem; }
+#family-panel button { min-height: 2.75rem; padding: .4rem .65rem; border: 1px solid var(--teal); border-radius: .45rem; background: #fff; color: var(--teal); font: inherit; cursor: pointer; }
+#family-panel button:disabled { opacity: .55; cursor: default; }
+.family-costs { margin-top: .6rem; font-weight: 650; }
+.family-warnings { padding-inline-start: 1.4rem; color: #782f1e; }
 .header-link { margin-inline-start: auto; color: var(--teal); }
 #scan-toggle { margin-top: .75rem; }
 .scan-panel { margin-top: .65rem; padding: .8rem; border: 1px solid var(--line); border-radius: .7rem; }

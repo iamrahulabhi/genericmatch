@@ -31,7 +31,7 @@ export interface PrescriptionItem {
   tablets_per_day: string
 }
 
-interface PeriodCost {
+export interface PeriodCost {
   brand_paise: number
   generic_paise: number
   savings_paise: number
@@ -43,6 +43,8 @@ export interface PrescriptionEstimate {
     matched: boolean
     costs?: { unit: PeriodCost; monthly: PeriodCost; yearly: PeriodCost }
     status: string
+    ingredients?: string[]
+    tablets_in_pack?: number
   }[]
   exact_matches: number
   estimated_rows: number
@@ -57,6 +59,7 @@ export type Request =
   | { type: 'scan-search'; id: number; queries: string[] }
   | { type: 'match'; id: number; brand: string }
   | { type: 'prescription'; id: number; items: PrescriptionItem[] }
+  | { type: 'family'; id: number; items: PrescriptionItem[] }
 
 export type Reply =
   | { type: 'ready' }
@@ -64,4 +67,5 @@ export type Reply =
   | { type: 'scan-search'; id: number; hits: Hit[] }
   | { type: 'match'; id: number; result: MatchResult }
   | { type: 'prescription'; id: number; estimate: PrescriptionEstimate }
-  | { type: 'error'; id?: number; scope?: 'prescription' | 'scan-search'; message: string }
+  | { type: 'family'; id: number; estimate: PrescriptionEstimate }
+  | { type: 'error'; id?: number; scope?: 'prescription' | 'family' | 'scan-search'; message: string }

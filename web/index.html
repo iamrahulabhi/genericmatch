@@ -79,6 +79,50 @@
         <p class="advice">Confirm with your doctor or pharmacist before switching.</p>
       </section>
     </details>
+    <details class="prescription" id="family-panel">
+      <summary>Family medicines</summary>
+      <p class="privacy">This list is stored in this browser. Use Export to save a copy.</p>
+      <form id="family-add">
+        <label>Member name <input type="text" id="family-name" required maxlength="80" autocomplete="off"></label>
+        <button type="submit" disabled>Add member</button>
+      </form>
+      <p id="family-status" class="status" role="status"></p>
+      <p id="family-costs" class="family-costs" hidden></p>
+      <p id="family-sources" class="status"></p>
+      <div id="family-members"></div>
+      <p class="status">Duplicate checks use verified catalogue ingredients. Refill estimates depend on the pack count and daily tablets you entered.</p>
+      <p class="advice">Confirm with your doctor or pharmacist before switching.</p>
+      <div class="family-actions">
+        <button type="button" id="family-export" disabled>Export family list</button>
+        <button type="button" id="family-delete" disabled>Delete all family records</button>
+      </div>
+    </details>
+    <template id="family-member-template">
+      <section class="family-member">
+        <h2></h2>
+        <p class="family-costs" data-monthly></p>
+        <ul data-warnings class="family-warnings" aria-live="polite" hidden></ul>
+        <div data-medicines></div>
+        <div class="family-actions">
+          <button type="button" data-add-medicine>Add medicine</button>
+          <button type="button" data-remove-member>Remove member</button>
+        </div>
+      </section>
+    </template>
+    <template id="family-medicine-template">
+      <form class="family-medicine">
+        <label>Exact catalogue brand <input data-field="brand" type="text" required maxlength="160" autocomplete="off"></label>
+        <label>Tablets per day <input data-field="rate" type="text" required inputmode="decimal" pattern="(?:[0-9]{1,8}(?:\.[0-9]{1,8})?|\.[0-9]{1,8})" autocomplete="off"></label>
+        <label>Pack start date <input data-field="start" type="date" required></label>
+        <label>Tablets in current pack (optional) <input data-field="pack" type="number" min="1" step="1"></label>
+        <p data-refill class="status"></p>
+        <p data-estimate class="status"></p>
+        <div class="family-actions">
+          <button type="submit">Save medicine</button>
+          <button type="button" data-remove-medicine>Remove medicine</button>
+        </div>
+      </form>
+    </template>
     <details class="prescription locator" id="locator-panel" hidden>
       <summary>Find a nearby Jan Aushadhi Kendra</summary>
       <p class="intro">Use your location or enter a six-digit pincode.</p>
