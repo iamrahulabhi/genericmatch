@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
-import { basename, join } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { gunzipSync } from 'node:zlib'
 
@@ -54,7 +54,10 @@ export function auditDirectory(root) {
       } else if (entry.isFile()) {
         const bytes = readFileSync(path)
         const data = basename(path).endsWith('.gz') ? gunzipSync(bytes) : bytes
-        const contents = data.toString('utf8')
+        let contents = data.toString('utf8')
+        if (basename(dirname(path)) === 'ocr' && /^(?:core|tesseract)-license\.txt$/.test(entry.name)) {
+          contents = contents.replace(/http:\/\/www\.apache\.org\/licenses\/(?:LICENSE-2\.0)?(?=\s|$)/g, '')
+        }
         const audited = /\.wasm(?:\.gz)?$/.test(path) && data.subarray(0, wasmHeader.length).equals(wasmHeader)
           ? contents.replaceAll(goRuntimeDiagnosticURL, '')
           : contents
