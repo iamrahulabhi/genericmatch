@@ -1,7 +1,7 @@
 [
-  {"file":"strip-1.png","expected":"example 20"},
-  {"file":"strip-2.png","expected":"novalume 500"},
-  {"file":"strip-3.png","expected":"azurel 40"},
-  {"file":"strip-4.png","expected":"solvena 125"},
-  {"file":"strip-5.png","expected":"lumera 650"}
+  {"file":"strip-1.png","expected":"example 20","brand":"Example 20 Tablet"},
+  {"file":"strip-2.png","expected":"example 40","brand":"Example 40 Tablet"},
+  {"file":"strip-3.png","expected":"example 20","brand":"Example 20 Tablet SR"},
+  {"file":"strip-4.png","expected":"example 40","brand":"Example 40 Tablet"},
+  {"file":"strip-5.png","expected":"example 20","brand":"Example 20 Tablet"}
 ]

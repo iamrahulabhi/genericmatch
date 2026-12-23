@@ -64,7 +64,7 @@ Therapy-group report check. The strict local runs returned 50 of 50 and 150 of 1
 
 Expanded golden check. Hand-labeled 150 additional cases against the local branded and PMBI snapshots. The 300-row local set includes 60 expected abstentions. A baseline run returned 299 correct, one missed, and zero unsafe matches. The miss came from the space in PMBI's methyl ergometrine spelling. Added the verified alias and a normalizer regression case. The strict rerun on the same inputs returned 300 correct and zero wrong, missed, or unsafe matches. The Go suite passed and WASM rebuilt.
 
-Browser OCR check. The script recognized the expected brand and strength in all five synthetic strips. Headless Chrome uploaded the Example 20 strip and showed a catalogue chip with zero match requests before confirmation. Clicking the chip sent one match request and returned demo drug code 1. All observed asset requests were same-origin, including the OCR worker, WASM core, and English data. The browser reported no CSP violations. Physical strip recognition and the camera picker on a phone remain unverified.
+Browser OCR check. All five synthetic strips produced their expected full brand chips in the production demo build. Headless Chrome monitored the page and worker traffic through DevTools and observed zero match requests across all five scans. Clicking the Example 20 chip sent one match request and returned demo drug code 1. The browser made only same-origin HTTP GETs, including for the OCR worker, WASM core, and English data. No image or OCR text was sent over the network, and the browser reported no CSP violations. Physical strip recognition and the camera picker on a phone remain unverified.
 
 ## Links
 
