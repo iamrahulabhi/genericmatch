@@ -128,15 +128,29 @@ type BrowserMatch struct {
 	Ceiling            *ceilingAlert `json:"ceiling,omitempty"`
 }
 
+// Lookup returns the exact brand record and generic match, if present.
+func (index *BrowserIndex) Lookup(name string) (Brand, engine.Result, bool) {
+	brand := index.findBrand(name)
+	if brand.Name == "" || brand.Issue != "" {
+		return brand, engine.Result{}, false
+	}
+	match, ok := index.matcher.Match(brand.Product)
+	return brand, match, ok
+}
+
+// PriceSource returns the provenance for a catalogue in the index.
+func (index *BrowserIndex) PriceSource(key string) PriceSource {
+	return index.sources[key]
+}
+
 func (index *BrowserIndex) Match(name string) BrowserMatch {
 	result := BrowserMatch{Brand: name, Reason: "No exact generic, ask your pharmacist"}
-	brand := index.findBrand(name)
+	brand, match, ok := index.Lookup(name)
 	if brand.Name == "" || brand.Issue != "" {
 		return result
 	}
 	result.Brand, result.Composition = brand.Name, brand.Composition
 	result.Ceiling = index.ceilings.aboveCeiling(brand.Product)
-	match, ok := index.matcher.Match(brand.Product)
 	if ok || result.Ceiling != nil {
 		result.BrandPack = brand.Pack
 		if price := brand.Product.PricePaise; price != nil && *price > 0 {
