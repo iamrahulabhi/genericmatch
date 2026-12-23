@@ -31,3 +31,10 @@ For real catalogue comparisons, put all three local files at the default paths s
 The planned catalogue source is Jan Aushadhi. The starter uses fictional prices. Record the source, retrieval date, and redistribution permissions before publishing derived data. See the [data sources notes](docs/data-sources.md).
 
 See the [user guide](docs/user-guide.md) for the starter and the [evidence pack](docs/evidence/README.md) for project records.
+
+## Codex skills
+
+Point Codex to the skill file when starting one of these tasks from the repository.
+
+- [add-synonym](skills/add-synonym/SKILL.md) takes a verified variant and canonical ingredient name, adds the mapping and normalizer test, and reports the accuracy change on the same catalogue inputs.
+- [add-data-source](skills/add-data-source/SKILL.md) takes a source and its format, then scaffolds a parser, tests, a source metadata entry, and a README data credit.
