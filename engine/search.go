@@ -67,40 +67,37 @@ func (index *SearchIndex) Search(q string, limit int) []Hit {
 		return results
 	}
 
-	words := 1
-	for _, char := range query {
-		if char == ' ' {
-			words++
-		}
-	}
 	grams := make(map[trigram]struct{}, len(query))
 	collectTrigrams(query, grams)
-	candidates := make(map[uint32]int)
-	for gram := range grams {
-		for _, id := range index.postings[gram] {
-			candidates[id]++
-		}
-	}
 	maxDistance := max(1, len(query)/4)
 	// A single edit can disrupt up to three query trigrams.
-	minShared := max(1, len(grams)-3*maxDistance)
+	minShared := len(grams) - 3*maxDistance
 	work := make([]int, len(query)+1)
 	type rankedHit struct {
 		Hit
 		length int
 	}
 	var ranked []rankedHit
-	for id, shared := range candidates {
-		if shared < minShared {
-			continue
-		}
-		entry := index.names[id]
-		prefix := wordPrefix(entry.text, words)
-		if len(prefix) > len(query)+maxDistance || len(prefix) < len(query)-maxDistance {
-			continue
-		}
-		if distance := editDistance(query, prefix, work); distance <= maxDistance {
+	score := func(entry searchEntry) {
+		if distance := prefixDistance(query, entry.text, maxDistance, work); distance <= maxDistance {
 			ranked = append(ranked, rankedHit{Hit{entry.name, distance}, entry.length})
+		}
+	}
+	if minShared <= 0 {
+		for _, entry := range index.names {
+			score(entry)
+		}
+	} else {
+		candidates := make(map[uint32]int)
+		for gram := range grams {
+			for _, id := range index.postings[gram] {
+				candidates[id]++
+			}
+		}
+		for id, shared := range candidates {
+			if shared >= minShared {
+				score(index.names[id])
+			}
 		}
 	}
 	slices.SortFunc(ranked, func(a, b rankedHit) int {
@@ -146,23 +143,14 @@ func collectTrigrams(text []rune, grams map[trigram]struct{}) {
 	}
 }
 
-func wordPrefix(text []rune, words int) []rune {
-	for i, char := range text {
-		if char == ' ' {
-			words--
-			if words == 0 {
-				return text[:i]
-			}
-		}
-	}
-	return text
-}
-
-func editDistance(query, name []rune, row []int) int {
+// Consider every word boundary within the permitted prefix length. Edits may
+// insert or remove a space, so the query's word count cannot select a prefix.
+func prefixDistance(query, name []rune, limit int, row []int) int {
 	for i := range row {
 		row[i] = i
 	}
-	for i, char := range name {
+	best := limit + 1
+	for i, char := range name[:min(len(name), len(query)+limit)] {
 		diagonal := row[0]
 		row[0] = i + 1
 		for j, other := range query {
@@ -174,6 +162,12 @@ func editDistance(query, name []rune, row []int) int {
 			row[j+1] = min(above+1, row[j]+1, diagonal+cost)
 			diagonal = above
 		}
+		if i+1 == len(name) || name[i+1] == ' ' {
+			best = min(best, row[len(query)])
+			if best == 0 {
+				return 0
+			}
+		}
 	}
-	return row[len(query)]
+	return best
 }

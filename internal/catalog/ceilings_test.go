@@ -47,7 +47,8 @@ func TestNPPAComparison(t *testing.T) {
 		t.Fatal(err)
 	}
 	var out bytes.Buffer
-	err = BuildIndexWithCeilings(&out, bytes.NewReader(brands), strings.NewReader("[]"), strings.NewReader("{}"), strings.NewReader(entries))
+	err = BuildIndexWithCeilings(&out, bytes.NewReader(brands), strings.NewReader("[]"),
+		strings.NewReader(`{"brands":{"publisher":"Fixture brands","download_date":"2026-04-01"}}`), strings.NewReader(entries))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -65,6 +66,10 @@ func TestNPPAComparison(t *testing.T) {
 			if test.want == 0 && alert != nil ||
 				test.want != 0 && (alert == nil || alert.Paise != test.want || alert.SourceDate != "2026-03-25") {
 				t.Fatalf("ceiling alert = %+v, expected %d paise", alert, test.want)
+			}
+			if alert != nil && (result.BrandPricePaise == nil || *result.BrandPricePaise != test.price ||
+				result.BrandPack != test.pack || result.BrandPriceSource == nil || result.BrandPriceSource.DownloadDate != "2026-04-01") {
+				t.Fatalf("ceiling comparison is missing the branded price basis: %+v", result)
 			}
 		})
 	}

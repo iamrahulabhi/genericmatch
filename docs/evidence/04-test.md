@@ -60,7 +60,15 @@ Privacy and safety check. Headless Chrome ran both production builds with fictio
 
 The privacy PR initially failed its build audit under Go 1.27.5. The binary contained the Go runtime's GODEBUG help URL. Rebuilding locally with the same compiler reproduced the rejection in both raw and gzipped WASM. The corrected audit passed against those assets. A regression test verifies that other URLs in WASM and the same Go URL in JavaScript still fail.
 
+Therapy-group report check. The strict local runs returned 50 of 50 and 150 of 150 correct decisions on the committed and expanded golden sets, with zero wrong, missed, or unsafe matches. There was no parser or synonym failure to fix in those runs. The synthetic CI report returned three correct decisions and zero unsafe matches. The Go suite verified grouping by expected drug code for wrong and missed cases and checked the dated Markdown totals.
+
+Expanded golden check. Hand-labeled 150 additional cases against the local branded and PMBI snapshots. The 300-row local set includes 60 expected abstentions. A baseline run returned 299 correct, one missed, and zero unsafe matches. The miss came from the space in PMBI's methyl ergometrine spelling. Added the verified alias and a normalizer regression case. The strict rerun on the same inputs returned 300 correct and zero wrong, missed, or unsafe matches. The Go suite passed and WASM rebuilt.
+
 ## Links
+
+- [EDQM identity reference for methyl ergometrine](https://sds.edqm.eu/pdf/SDS/EDQM_201600577_1.0_SDS_EN.pdf#page=1)
+
+- [Generated accuracy report](../accuracy.md)
 
 - [Original privacy build failure](https://github.com/iamrahulabhi/genericmatch/actions/runs/50973168948)
 - [Passing privacy build after the audit fix](https://github.com/iamrahulabhi/genericmatch/actions/runs/50974400470)

@@ -35,11 +35,17 @@ function showResult(result: MatchResult) {
     ? `Priced above the government ceiling (catalogue comparison). NPPA ceiling: ${amount(result.ceiling.ceiling_price_paise)} per ${result.ceiling.unit}, excluding applicable GST. Order dated ${result.ceiling.source_date}. Check the latest order and applicable tax before relying on this comparison.`
     : ''
   matched.hidden = !result.matched
+  const showBrandPrice = result.matched || result.ceiling !== undefined
+  document.getElementById('result-prices')!.hidden = !showBrandPrice
+  document.getElementById('generic-price-row')!.hidden = !result.matched
+  document.getElementById('savings-row')!.hidden = !result.matched
+  if (showBrandPrice) {
+    showPrice('brand', result.brand_price_paise, result.brand_pack, result.brand_price_source)
+  }
   if (result.matched) {
     put('composition', result.composition ?? '')
     put('generic', result.generic ?? '')
     put('drug-code', result.drug_code ?? '')
-    showPrice('brand', result.brand_price_paise, result.brand_pack, result.brand_price_source)
     showPrice('generic', result.generic_price_paise, result.generic_pack, result.generic_price_source)
     put('savings', amount(result.savings_per_brand_pack_paise))
   }
