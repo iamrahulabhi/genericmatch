@@ -2,7 +2,20 @@ import json
 import unittest
 from unittest.mock import MagicMock, patch
 
-from parse_janaushadhi import INPUT, OUTPUT, parse_mrp, parse_pdf, parse_rows, summarize
+from parse_janaushadhi import INPUT, OUTPUT, parse_input, parse_mrp, parse_pdf, parse_rows, summarize
+
+
+def test_official_csv_export(tmp_path):
+    source = tmp_path / "pmbi.csv"
+    source.write_text(
+        "Sr No,Drug Code,Generic Name,Unit Size,MRP,Group Name\n"
+        '1,001,"Example, 5 mg",10,12.50,Example group\n',
+        encoding="utf-8",
+    )
+    assert parse_input(source) == [{
+        "drug_code": "001", "generic_name": "Example, 5 mg",
+        "unit_size": "10", "mrp": 1250, "group": "Example group",
+    }]
 
 
 HEADER = ["S.No.", "Drug Code", "Name of the Product", "Unit\nSize", "MRP", "Therapeutic Group"]

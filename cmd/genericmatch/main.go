@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strings"
 
 	"genericmatch/engine"
 	"genericmatch/internal/catalog"
@@ -31,6 +32,7 @@ func run(args []string, out, diagnostics io.Writer) error {
 	exampleGeneric := flags.Int64("generic-paise", 8000, "generic price in the equal-pack example")
 	flags.Usage = func() {
 		fmt.Fprintln(diagnostics, `Usage: genericmatch [options] "Augmentin 625" "Pan 40"`)
+		fmt.Fprintln(diagnostics, "When the default local catalogue files are absent, brand lookups use the embedded fictional catalogue. Try \"Example 20 Tablet\".")
 		flags.PrintDefaults()
 	}
 	if err := flags.Parse(args); err != nil {
@@ -43,6 +45,30 @@ func run(args []string, out, diagnostics io.Writer) error {
 			return err
 		}
 		fmt.Fprintf(out, "Equal-size pack price difference: %d paise\n", difference)
+		return nil
+	}
+
+	useLocalCatalogue := false
+	flags.Visit(func(option *flag.Flag) {
+		switch option.Name {
+		case "brands", "generics", "sources":
+			useLocalCatalogue = true
+		}
+	})
+	if !useLocalCatalogue && !catalogueFilesPresent(*brandsPath, *genericsPath, *sourcesPath) {
+		index, err := catalog.LoadIndex(strings.NewReader(embeddedIndex))
+		if err != nil {
+			return fmt.Errorf("read embedded catalogue: %w", err)
+		}
+		sources := map[string]catalog.PriceSource{
+			"brands": index.PriceSource("brands"), "janaushadhi": index.PriceSource("janaushadhi"),
+		}
+		fmt.Fprintln(out, "Offline demo catalogue (fictional entries and prices).")
+		for _, name := range names {
+			fmt.Fprintln(out)
+			brand, match, matched := index.Lookup(name)
+			printBrand(out, name, brand, match, matched, sources)
+		}
 		return nil
 	}
 
@@ -80,12 +106,24 @@ func run(args []string, out, diagnostics io.Writer) error {
 		if i > 0 {
 			fmt.Fprintln(out)
 		}
-		printBrand(out, name, brands[catalog.BrandName(catalogueNames[i])], matcher, sources)
+		brand := brands[catalog.BrandName(catalogueNames[i])]
+		match, matched := matcher.Match(brand.Product)
+		printBrand(out, name, brand, match, matched, sources)
 	}
 	return nil
 }
 
-func printBrand(out io.Writer, name string, brand catalog.Brand, matcher *engine.Matcher, sources map[string]catalog.PriceSource) {
+func catalogueFilesPresent(paths ...string) bool {
+	for _, path := range paths {
+		info, err := os.Stat(path)
+		if err != nil || !info.Mode().IsRegular() {
+			return false
+		}
+	}
+	return true
+}
+
+func printBrand(out io.Writer, name string, brand catalog.Brand, match engine.Result, matched bool, sources map[string]catalog.PriceSource) {
 	if brand.Name != "" {
 		name = brand.Name
 	}
@@ -98,8 +136,7 @@ func printBrand(out io.Writer, name string, brand catalog.Brand, matcher *engine
 		return
 	}
 	printPrice(out, "Brand pack price", brand.Pack, brand.Product.PricePaise, sources["brands"])
-	match, ok := matcher.Match(brand.Product)
-	if !ok {
+	if !matched {
 		fmt.Fprintln(out, noMatch)
 		return
 	}

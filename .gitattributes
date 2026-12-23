@@ -1,0 +1,2 @@
+# Keep locally processed catalogue data out of generated source archives.
+/data/processed export-ignore
