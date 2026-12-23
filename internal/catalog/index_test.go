@@ -73,3 +73,34 @@ func TestLoadIndexRejectsInvalidInput(t *testing.T) {
 		}
 	}
 }
+
+func TestFamilyCatalogueDetails(t *testing.T) {
+	var out bytes.Buffer
+	const brands = `[
+		{"name":"Alias 20 Tablet","composition":"Amoxycillin (20mg)","pack_size_label":"strip of 10 tablets"},
+		{"name":"Several Packs Tablet","composition":"Amoxicillin (20mg)","pack_size_label":"strip of 10 tablets"},
+		{"name":"Several Packs Tablet","composition":"Amoxicillin (20mg)","pack_size_label":"strip of 15 tablets"}
+	]`
+	if err := BuildIndex(&out, strings.NewReader(brands), strings.NewReader("[]"), strings.NewReader("{}")); err != nil {
+		t.Fatal(err)
+	}
+	index, err := LoadIndex(&out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	estimate, err := index.EstimatePrescription([]PrescriptionItem{
+		{Brand: "Alias 20 Tablet"}, {Brand: "Several Packs Tablet"}, {Brand: "Unknown Tablet"},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i, want := range []struct {
+		ingredients string
+		pack        int
+	}{{"amoxicillin", 10}, {"amoxicillin", 0}, {"", 0}} {
+		row := estimate.Rows[i]
+		if row.Matched || strings.Join(row.Ingredients, ",") != want.ingredients || row.TabletsInPack != want.pack {
+			t.Errorf("row %d = %+v, want verified ingredients %q and pack %d", i, row, want.ingredients, want.pack)
+		}
+	}
+}

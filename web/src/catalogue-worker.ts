@@ -1,4 +1,5 @@
 import type { Hit, MatchResult, PrescriptionEstimate, Reply, Request } from './protocol'
+import { rankOCRHits } from './ocr-candidates'
 
 type Engine = {
   load(indexJSON: string): string
@@ -20,7 +21,13 @@ const worker = globalThis as unknown as {
 async function compressedAsset(base: string, file: string, contentType: string) {
   const response = await fetch(new URL(file, base), { mode: 'same-origin', redirect: 'error' })
   if (!response.ok || !response.body) throw new Error('Could not load the local catalogue assets.')
-  return new Response(response.body.pipeThrough(new DecompressionStream('gzip')), {
+  // Vite serves .gz files with Content-Encoding: gzip, which Fetch decodes.
+  // GitHub Pages serves them as gzip files, which we decode locally.
+  const encoding = response.headers.get('Content-Encoding')
+  const body = encoding?.trim().toLowerCase() === 'gzip'
+    ? response.body
+    : response.body.pipeThrough(new DecompressionStream('gzip'))
+  return new Response(body, {
     headers: { 'Content-Type': contentType }
   })
 }
@@ -52,7 +59,7 @@ async function load(base: string) {
   worker.postMessage({ type: 'ready' })
 }
 
-function reportError(error: unknown, id?: number, scope?: 'prescription') {
+function reportError(error: unknown, id?: number, scope?: 'prescription' | 'family' | 'scan-search') {
   worker.postMessage({
     type: 'error',
     id,
@@ -72,14 +79,18 @@ worker.onmessage = ({ data }) => {
     if (data.type === 'search') {
       const hits = parse<Hit[]>(engine.search(data.query, 5))
       worker.postMessage({ type: 'search', id: data.id, hits })
+    } else if (data.type === 'scan-search') {
+      const hits = rankOCRHits(data.queries, query => parse<Hit[]>(engine.search(query, 5)))
+      worker.postMessage({ type: 'scan-search', id: data.id, hits })
     } else if (data.type === 'match') {
       const result = parse<MatchResult>(engine.match(data.brand))
       worker.postMessage({ type: 'match', id: data.id, result })
     } else {
       const estimate = parse<PrescriptionEstimate>(engine.prescription(JSON.stringify(data.items)))
-      worker.postMessage({ type: 'prescription', id: data.id, estimate })
+      worker.postMessage({ type: data.type, id: data.id, estimate })
     }
   } catch (error) {
-    reportError(error, data.id, data.type === 'prescription' ? 'prescription' : undefined)
+    const scope = data.type === 'prescription' || data.type === 'family' || data.type === 'scan-search' ? data.type : undefined
+    reportError(error, data.id, scope)
   }
 }

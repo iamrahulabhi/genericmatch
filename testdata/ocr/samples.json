@@ -1,0 +1,7 @@
+[
+  {"file":"strip-1.png","expected":"example 20","brand":"Example 20 Tablet"},
+  {"file":"strip-2.png","expected":"example 40","brand":"Example 40 Tablet"},
+  {"file":"strip-3.png","expected":"example 20","brand":"Example 20 Tablet SR"},
+  {"file":"strip-4.png","expected":"example 40","brand":"Example 40 Tablet"},
+  {"file":"strip-5.png","expected":"example 20","brand":"Example 20 Tablet"}
+]

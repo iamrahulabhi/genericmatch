@@ -68,7 +68,20 @@ Pharmacist and sharing check. Headless Chrome at 360 px showed the matched gener
 
 Pharmacist acceptance follow-up. At 360 px, the detail text was at least 22 CSS pixels and the dialog fit without horizontal scrolling. Arm's-length readability on a physical phone was not measured. Chrome again printed a single page. The downloaded PNG contained exactly two text elements, the ₹10.00 demo savings figure and the public app URL.
 
+Family list check. Headless Chrome added two fictional members and three medicines in the production demo. The family estimate was ₹120.00 branded and ₹90.00 generic per 30 days on two comparable medicines. The shared-ingredient warning appeared only for the member with both products. The first 15-tablet pack showed a 15-day refill estimate at one tablet daily. Reload preserved the list, Export downloaded the expected JSON, and Delete all left an empty list after another reload. No values appeared in URLs or web storage, and all observed HTTP requests were same-origin static assets. Go tests, nine web tests, the WASM rebuild, and the build domain audit passed.
+
+Family acceptance check. A local production browser run used the Dolo 650 Tablet and Crocin Advance Tablet catalogue records for one fictional member. The list displayed “Both contain paracetamol. Check with your doctor.” The Dolo entry used a 15-tablet pack, two tablets per day, and a start date three days earlier. A hand calculation gives seven complete days of doses, minus three elapsed days, so the expected reminder was “Runs out in 4 days.” Both medicines survived reload and were absent after Delete all and another reload.
+
+Browser OCR check. All five synthetic strips produced their expected full brand chips in the production demo build. Headless Chrome monitored the page and worker traffic through DevTools and observed zero match requests across all five scans. Clicking the Example 20 chip sent one match request and returned demo drug code 1. The browser made only same-origin HTTP GETs, including for the OCR worker, WASM core, and English data. No image or OCR text was sent over the network, and the browser reported no CSP violations. Physical strip recognition and the camera picker on a phone remain unverified.
+
+Family-list merge check. Combined the family and OCR worker handlers and retained both privacy disclosures. All Go and 11 web tests passed, WASM rebuilt, OCR recognized all five synthetic strips, and the Vite production build passed its domain audit.
+
+Pharmacist merge check. The prescription response retains pharmacist details, verified ingredients, and pack counts. Go and 11 web tests passed, WASM rebuilt, OCR recognized all five synthetic strips, and the production build passed its domain audit. Headless Chrome verified the dialog at 360 pixels, a one-page printout, the share payload, and the PNG download.
+
 ## Links
+
+- [Synthetic OCR fixtures](../../testdata/ocr/README.md)
+- [Family refill and duplicate tests](../../web/test/family.test.mjs)
 
 - [EDQM identity reference for methyl ergometrine](https://sds.edqm.eu/pdf/SDS/EDQM_201600577_1.0_SDS_EN.pdf#page=1)
 

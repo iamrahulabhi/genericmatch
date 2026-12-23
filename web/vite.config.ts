@@ -34,6 +34,13 @@ export default defineConfig(({ command, mode }) => {
       },
     },
     plugins: [{
+      name: 'local-ocr-defaults',
+      renderChunk(code) {
+        return code.includes('https://cdn.jsdelivr.net/npm/tesseract.js@')
+          ? code.replaceAll('https://cdn.jsdelivr.net/npm/tesseract.js@', './tesseract.js@')
+          : null
+      },
+    }, {
       name: 'production-content-security-policy',
       apply: 'build',
       transformIndexHtml() {

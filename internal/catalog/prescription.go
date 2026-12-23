@@ -12,11 +12,13 @@ type PrescriptionItem struct {
 }
 
 type PrescriptionRow struct {
-	Brand      string              `json:"brand"`
-	Matched    bool                `json:"matched"`
-	Costs      *engine.TabletCosts `json:"costs,omitempty"`
-	Status     string              `json:"status"`
-	Pharmacist *PharmacistMedicine `json:"pharmacist,omitempty"`
+	Brand         string              `json:"brand"`
+	Matched       bool                `json:"matched"`
+	Costs         *engine.TabletCosts `json:"costs,omitempty"`
+	Status        string              `json:"status"`
+	Ingredients   []string            `json:"ingredients,omitempty"`
+	TabletsInPack int                 `json:"tablets_in_pack,omitempty"`
+	Pharmacist    *PharmacistMedicine `json:"pharmacist,omitempty"`
 }
 
 type PrescriptionEstimate struct {
@@ -41,6 +43,23 @@ func (index *BrowserIndex) EstimatePrescription(items []PrescriptionItem) (Presc
 	for _, item := range items {
 		row := PrescriptionRow{Brand: item.Brand, Status: "No exact generic, ask your pharmacist"}
 		brand := index.findBrand(item.Brand)
+		if brand.Issue == "" && engine.Key(brand.Product) != "" {
+			for _, ingredient := range brand.Product.Ingredients {
+				row.Ingredients = append(row.Ingredients, engine.NormalizeIngredientName(ingredient.Name))
+			}
+			if brand.Product.Form == "tablet" && brand.Product.PackSize > 0 {
+				row.TabletsInPack = brand.Product.PackSize
+				// A brand may be sold in several packs. Require an explicit
+				// tablet count if its catalogue listings disagree.
+				for _, listing := range index.brands[BrandName(brand.Name)] {
+					product, err := parseBrand(listing)
+					if err != nil || product.PackSize != row.TabletsInPack {
+						row.TabletsInPack = 0
+						break
+					}
+				}
+			}
+		}
 		if match, ok := index.matcher.Match(brand.Product); brand.Issue == "" && ok {
 			row.Brand = brand.Name
 			row.Matched = true
