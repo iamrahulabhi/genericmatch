@@ -60,7 +60,11 @@ Privacy and safety check. Headless Chrome ran both production builds with fictio
 
 The privacy PR initially failed its build audit under Go 1.27.5. The binary contained the Go runtime's GODEBUG help URL. Rebuilding locally with the same compiler reproduced the rejection in both raw and gzipped WASM. The corrected audit passed against those assets. A regression test verifies that other URLs in WASM and the same Go URL in JavaScript still fail.
 
+Therapy-group report check. The strict local runs returned 50 of 50 and 150 of 150 correct decisions on the committed and expanded golden sets, with zero wrong, missed, or unsafe matches. There was no parser or synonym failure to fix in those runs. The synthetic CI report returned three correct decisions and zero unsafe matches. The Go suite verified grouping by expected drug code for wrong and missed cases and checked the dated Markdown totals.
+
 ## Links
+
+- [Generated accuracy report](../accuracy.md)
 
 - [Original privacy build failure](https://github.com/iamrahulabhi/genericmatch/actions/runs/50973168948)
 - [Passing privacy build after the audit fix](https://github.com/iamrahulabhi/genericmatch/actions/runs/50974400470)
