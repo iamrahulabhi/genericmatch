@@ -21,7 +21,13 @@ const worker = globalThis as unknown as {
 async function compressedAsset(base: string, file: string, contentType: string) {
   const response = await fetch(new URL(file, base), { mode: 'same-origin', redirect: 'error' })
   if (!response.ok || !response.body) throw new Error('Could not load the local catalogue assets.')
-  return new Response(response.body.pipeThrough(new DecompressionStream('gzip')), {
+  // Vite serves .gz files with Content-Encoding: gzip, which Fetch decodes.
+  // GitHub Pages serves them as gzip files, which we decode locally.
+  const encoding = response.headers.get('Content-Encoding')
+  const body = encoding?.trim().toLowerCase() === 'gzip'
+    ? response.body
+    : response.body.pipeThrough(new DecompressionStream('gzip'))
+  return new Response(body, {
     headers: { 'Content-Type': contentType }
   })
 }
