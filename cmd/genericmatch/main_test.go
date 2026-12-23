@@ -38,6 +38,27 @@ func TestCLI(t *testing.T) {
 	}
 }
 
+func TestCLIEmbeddedCatalogue(t *testing.T) {
+	var out bytes.Buffer
+	if err := run([]string{"Example 20 Tablet", "Example 20 Tablet SR", "Unknown Tablet"}, &out, &out); err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{
+		"Offline demo catalogue (fictional entries and prices).",
+		"Generic: Example ingredient 20mg Tablet",
+		"Drug code: 1",
+		"Estimated savings per brand pack (15 units): 500 paise",
+		"Synthetic brand fixture, retrieval date 2020-01-01",
+	} {
+		if !strings.Contains(out.String(), want) {
+			t.Errorf("output missing %q:\n%s", want, out.String())
+		}
+	}
+	if strings.Count(out.String(), noMatch) != 2 {
+		t.Fatalf("expected two unmatched brands:\n%s", out.String())
+	}
+}
+
 func TestSavingsPerPack(t *testing.T) {
 	price := int64(20)
 	zero := int64(0)
