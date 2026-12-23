@@ -137,16 +137,20 @@ func (index *BrowserIndex) Match(name string) BrowserMatch {
 	result.Brand, result.Composition = brand.Name, brand.Composition
 	result.Ceiling = index.ceilings.aboveCeiling(brand.Product)
 	match, ok := index.matcher.Match(brand.Product)
+	if ok || result.Ceiling != nil {
+		result.BrandPack = brand.Pack
+		if price := brand.Product.PricePaise; price != nil && *price > 0 {
+			source := index.sources["brands"]
+			paise := *price
+			result.BrandPricePaise, result.BrandPriceSource = &paise, &source
+		}
+	}
 	if !ok {
 		return result
 	}
 	result.Matched, result.Generic, result.DrugCode = true, match.Generic, match.DrugCode
-	result.BrandPack, result.GenericPack = brand.Pack, match.GenericPackLabel
+	result.GenericPack = match.GenericPackLabel
 	result.Reason = match.Reason
-	if match.BrandPricePaise != nil && *match.BrandPricePaise > 0 {
-		source := index.sources["brands"]
-		result.BrandPricePaise, result.BrandPriceSource = match.BrandPricePaise, &source
-	}
 	if match.GenericPricePaise != nil && *match.GenericPricePaise > 0 {
 		source := index.sources["janaushadhi"]
 		result.GenericPricePaise, result.GenericPriceSource = match.GenericPricePaise, &source

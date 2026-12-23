@@ -27,7 +27,7 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main &&
                 -f data/processed/janaushadhi.json ]] &&
                 jq -e '.janaushadhi.redistribution_approved == true and .brands.redistribution_approved == true' data/sources.json >/dev/null; then
-            go run ./cmd/accuracy -report-label 'Committed golden catalogue'
+            go run ./cmd/accuracy -strict -report-label 'Committed golden catalogue'
           else
             go run ./cmd/accuracy -strict -brands testdata/ci/brands.json -generics testdata/ci/janaushadhi.json -golden testdata/ci/golden.csv -report-label 'Synthetic CI fixtures'
           fi

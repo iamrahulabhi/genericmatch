@@ -12,6 +12,15 @@ var brandQueries = []struct{ query, name string }{
 	{"pan40", "PAN 40 Tablet"},
 	{"dolo650", "Dolo 650 Tablet"},
 	{"telma 40", "Telma 40 Tablet"},
+	{"aug mentin 625", "Augmentin 625 Duo Tablet"},
+	{"dolo65o", "Dolo 650 Tablet"},
+}
+
+func TestSearchWithoutSharedTrigrams(t *testing.T) {
+	index := NewSearchIndex([]string{"PAN 40 Tablet", "Example Capsule"})
+	if got := index.Search("oan", 3); !slices.Equal(got, []Hit{{"PAN 40 Tablet", 1}}) {
+		t.Fatalf("Search(oan) = %v, want the one-edit prefix", got)
+	}
 }
 
 func TestSearchTopThree(t *testing.T) {

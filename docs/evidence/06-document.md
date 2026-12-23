@@ -12,6 +12,10 @@ Suggested evidence — Setup or user documentation and how you checked the instr
 
 ## Result
 
+Opened the live About page from search using headless Chrome. The page describes the four catalogue match criteria, abstention, and clinical limits. The search footer identified the fictional snapshots and displayed their dates or marked them unavailable.
+
 ## Links
+
+- [Live About page](https://iamrahulabhi.github.io/genericmatch/about.html)
 
 ## Screenshots
