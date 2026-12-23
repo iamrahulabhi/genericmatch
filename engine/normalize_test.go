@@ -23,6 +23,7 @@ func TestNormalizeIngredientSynonyms(t *testing.T) {
 		{"hydroxycarbamide", "hydroxyurea"},
 		{"lignocaine", "lidocaine"},
 		{"mesalazine", "mesalamine"},
+		{"methyl ergometrine", "methylergometrine"},
 		{"noradrenaline", "norepinephrine"},
 		{"phenobarbitone", "phenobarbital"},
 		{"potassium clavulanate", "clavulanic acid"},
