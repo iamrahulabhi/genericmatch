@@ -17,6 +17,12 @@ body { margin: 0; }
 .site-header { background: #fff; border-bottom: 1px solid var(--line); }
 .brandmark { display: flex; align-items: center; gap: .65rem; min-height: 3.8rem; font-weight: 750; }
 .header-link { margin-inline-start: auto; color: var(--teal); }
+#scan-toggle { margin-top: .75rem; }
+.scan-panel { margin-top: .65rem; padding: .8rem; border: 1px solid var(--line); border-radius: .7rem; }
+.scan-panel label { margin-top: .5rem; }
+.scan-panel input { max-width: 100%; }
+.scan-candidates { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+.scan-candidates button { min-height: 2.75rem; border: 1px solid var(--teal); border-radius: 1rem; padding: .4rem .75rem; background: #fff; color: var(--teal); font: inherit; cursor: pointer; }
 .about section { margin-block-start: 1.5rem; }
 .about p { margin-block-start: .65rem; }
 .about a { color: var(--teal); }

@@ -1,4 +1,5 @@
 import type { Hit, MatchResult, PrescriptionEstimate, Reply, Request } from './protocol'
+import { rankOCRHits } from './ocr-candidates'
 
 type Engine = {
   load(indexJSON: string): string
@@ -52,7 +53,7 @@ async function load(base: string) {
   worker.postMessage({ type: 'ready' })
 }
 
-function reportError(error: unknown, id?: number, scope?: 'prescription') {
+function reportError(error: unknown, id?: number, scope?: 'prescription' | 'scan-search') {
   worker.postMessage({
     type: 'error',
     id,
@@ -72,6 +73,9 @@ worker.onmessage = ({ data }) => {
     if (data.type === 'search') {
       const hits = parse<Hit[]>(engine.search(data.query, 5))
       worker.postMessage({ type: 'search', id: data.id, hits })
+    } else if (data.type === 'scan-search') {
+      const hits = rankOCRHits(data.queries, query => parse<Hit[]>(engine.search(query, 5)))
+      worker.postMessage({ type: 'scan-search', id: data.id, hits })
     } else if (data.type === 'match') {
       const result = parse<MatchResult>(engine.match(data.brand))
       worker.postMessage({ type: 'match', id: data.id, result })
@@ -80,6 +84,7 @@ worker.onmessage = ({ data }) => {
       worker.postMessage({ type: 'prescription', id: data.id, estimate })
     }
   } catch (error) {
-    reportError(error, data.id, data.type === 'prescription' ? 'prescription' : undefined)
+    const scope = data.type === 'prescription' || data.type === 'scan-search' ? data.type : undefined
+    reportError(error, data.id, scope)
   }
 }

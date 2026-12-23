@@ -54,12 +54,14 @@ export interface PrescriptionEstimate {
 export type Request =
   | { type: 'load'; base: string }
   | { type: 'search'; id: number; query: string }
+  | { type: 'scan-search'; id: number; queries: string[] }
   | { type: 'match'; id: number; brand: string }
   | { type: 'prescription'; id: number; items: PrescriptionItem[] }
 
 export type Reply =
   | { type: 'ready' }
   | { type: 'search'; id: number; hits: Hit[] }
+  | { type: 'scan-search'; id: number; hits: Hit[] }
   | { type: 'match'; id: number; result: MatchResult }
   | { type: 'prescription'; id: number; estimate: PrescriptionEstimate }
-  | { type: 'error'; id?: number; scope?: 'prescription'; message: string }
+  | { type: 'error'; id?: number; scope?: 'prescription' | 'scan-search'; message: string }
