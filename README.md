@@ -49,7 +49,14 @@ The live demo and release binary use fictional fixtures. Record the publisher, s
 
 ## Local setup
 
-Install Go 1.22 or newer, Node.js 22, Python 3, and Make. Run the following from the repository root to build the fictional catalogue and start the browser demo.
+Install Git, Go 1.22 or newer, Node.js 22, and Python 3. The Unix example also uses Make. Clone the repository and enter it.
+
+```sh
+git clone https://github.com/iamrahulabhi/genericmatch.git
+cd genericmatch
+```
+
+Build the fictional catalogue and start the browser demo from the repository root.
 
 ```sh
 go run ./cmd/buildindex -brands testdata/ci/brands.json -generics testdata/ci/janaushadhi.json -sources testdata/ci/sources.json
@@ -58,7 +65,17 @@ npm --prefix web install
 VITE_CATALOGUE_MODE=demo npm --prefix web run dev
 ```
 
-On Windows, use `mingw32-make build-wasm` if MinGW Make is installed, or run `python data/scripts/build_wasm.py`. In PowerShell, run `$env:VITE_CATALOGUE_MODE = 'demo'` before `npm --prefix web run dev`. Open the URL that Vite prints. Search for `Example 20 Tablet` to see a match or `Example 20 Tablet SR` to see an abstention.
+In Windows PowerShell, run these commands instead. Windows can build WASM through Python without Make.
+
+```powershell
+go run ./cmd/buildindex -brands testdata/ci/brands.json -generics testdata/ci/janaushadhi.json -sources testdata/ci/sources.json
+python data/scripts/build_wasm.py
+npm --prefix web install
+$env:VITE_CATALOGUE_MODE = 'demo'
+npm --prefix web run dev
+```
+
+Open the local URL that Vite prints. Search for `Example 20 Tablet` to see a match or `Example 20 Tablet SR` to see an abstention. Press `Ctrl+C` in the terminal to stop the server.
 
 For real local comparisons, follow the [data preparation guide](docs/data-sources.md), build the index with `go run ./cmd/buildindex`, and rebuild WASM. [More usage examples](docs/user-guide.md)
 
