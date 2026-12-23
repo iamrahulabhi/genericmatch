@@ -4,6 +4,7 @@ import type { Hit, MatchResult, PriceSource, Reply, Request } from './protocol'
 import { setupPrescription } from './prescription'
 import { setupLocator } from './locator'
 import { setupFamily } from './family'
+import { setupScan } from './scan'
 
 const form = document.querySelector<HTMLFormElement>('#search-form')!
 const input = document.querySelector<HTMLInputElement>('#brand-search')!
@@ -72,6 +73,7 @@ function send(message: Request) {
 
 const prescription = setupPrescription(send, amount)
 const family = setupFamily(send, amount)
+const scan = setupScan(send, confirmBrand)
 
 function confirmBrand(name: string) {
   revision++
@@ -128,6 +130,10 @@ function receive({ data }: MessageEvent<Reply>) {
     family.receive(data)
     return
   }
+  if (data.type === 'scan-search' || data.type === 'error' && data.scope === 'scan-search') {
+    scan.receive(data)
+    return
+  }
   if (data.type === 'prescription' || data.type === 'error' && data.scope === 'prescription') {
     prescription.receive(data)
     return
@@ -137,6 +143,7 @@ function receive({ data }: MessageEvent<Reply>) {
     queueSearch()
     prescription.ready()
     family.ready()
+    scan.ready()
     return
   }
   if (data.id !== undefined && data.id !== revision) return
@@ -150,6 +157,7 @@ function receive({ data }: MessageEvent<Reply>) {
       failed = true
       prescription.fail(data.message)
       family.fail()
+      scan.fail(data.message)
     }
     status.textContent = data.message
   }
@@ -195,6 +203,7 @@ try {
     status.textContent = 'Could not start the local catalogue.'
     prescription.fail(status.textContent)
     family.fail()
+    scan.fail(status.textContent)
   }
   send({ type: 'load', base: new URL(import.meta.env.BASE_URL, document.baseURI).href })
 } catch {
@@ -202,4 +211,5 @@ try {
   status.textContent = 'Could not start the local catalogue.'
   prescription.fail(status.textContent)
   family.fail()
+  scan.fail(status.textContent)
 }

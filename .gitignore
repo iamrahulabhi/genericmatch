@@ -8,6 +8,7 @@ web/dist/
 web/public/*.wasm
 web/public/*.wasm.gz
 web/public/wasm_exec.js
+/web/public/ocr/
 /web/public/index.json
 /web/public/index.json.gz
 /data/processed/index.json

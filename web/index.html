@@ -31,6 +31,16 @@
         <ul id="suggestions" class="suggestions" aria-label="Brand suggestions" hidden></ul>
       </form>
       <p class="privacy">Your search stays on this device.</p>
+      <button type="button" id="scan-toggle" class="location-button" aria-expanded="false" aria-controls="scan-panel" disabled>Scan</button>
+      <section class="scan-panel" id="scan-panel" aria-label="Scan a medicine strip" hidden>
+        <p class="status">Scan the brand and strength in English. The image stays in this browser.</p>
+        <label for="scan-camera">Take a photo</label>
+        <input id="scan-camera" type="file" accept="image/jpeg,image/png,image/webp" capture="environment">
+        <label for="scan-upload">Upload an image</label>
+        <input id="scan-upload" type="file" accept="image/jpeg,image/png,image/webp">
+        <p class="status" id="scan-status" role="status"></p>
+        <div class="scan-candidates" id="scan-candidates"></div>
+      </section>
     </section>
     <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden>
       <h2 id="result-brand"></h2>

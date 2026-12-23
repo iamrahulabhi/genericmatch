@@ -29,6 +29,8 @@ If the Jan Aushadhi JSON is stored elsewhere, pass its path with `-generics`. Th
 
 Type a brand name to see suggestions, then select the full catalogue name to check for an exact match. You can move through suggestions with the arrow keys and select with Enter. The page shows pack prices with their sources and retrieval dates where available. Search and matching run in a local worker.
 
+Select **Scan** to take a photo on a compatible phone or upload a JPEG, PNG, or WebP image. Include the brand and strength in the crop. English text recognition runs on the device and suggests possible brand names. Check the name and strength on the strip before selecting a suggestion. Only selecting a suggestion starts an exact catalogue match. The first scan loads the recognition assets from the app's own site.
+
 Open **Prescription mode** to enter one brand per line or a comma-separated list. Enter tablets per day for any row you want to include in the estimate. A blank daily count still allows an exact catalogue match to be counted. The cost totals include rows with an exact tablet match, known pack prices and quantities, and a positive daily count. Estimates use 30 days per month and 365 days per year.
 
 Open **Family medicines** to add a member and save each medicine by exact catalogue brand, tablets per day, and pack start date. Enter the current tablet count when the pack differs from the catalogue or the count is unavailable. Refill estimates assume the supplied daily rate and the number of full days the pack can cover. Monthly brand and generic amounts compare the same medicines over 30 days and show how many were included. Shared verified ingredients are flagged within each member's list. Confirm with your doctor or pharmacist before switching.

@@ -68,8 +68,13 @@ Family list check. Headless Chrome added two fictional members and three medicin
 
 Family acceptance check. A local production browser run used the Dolo 650 Tablet and Crocin Advance Tablet catalogue records for one fictional member. The list displayed “Both contain paracetamol. Check with your doctor.” The Dolo entry used a 15-tablet pack, two tablets per day, and a start date three days earlier. A hand calculation gives seven complete days of doses, minus three elapsed days, so the expected reminder was “Runs out in 4 days.” Both medicines survived reload and were absent after Delete all and another reload.
 
+Browser OCR check. All five synthetic strips produced their expected full brand chips in the production demo build. Headless Chrome monitored the page and worker traffic through DevTools and observed zero match requests across all five scans. Clicking the Example 20 chip sent one match request and returned demo drug code 1. The browser made only same-origin HTTP GETs, including for the OCR worker, WASM core, and English data. No image or OCR text was sent over the network, and the browser reported no CSP violations. Physical strip recognition and the camera picker on a phone remain unverified.
+
+Family-list merge check. Combined the family and OCR worker handlers and retained both privacy disclosures. All Go and 11 web tests passed, WASM rebuilt, OCR recognized all five synthetic strips, and the Vite production build passed its domain audit.
+
 ## Links
 
+- [Synthetic OCR fixtures](../../testdata/ocr/README.md)
 - [Family refill and duplicate tests](../../web/test/family.test.mjs)
 
 - [EDQM identity reference for methyl ergometrine](https://sds.edqm.eu/pdf/SDS/EDQM_201600577_1.0_SDS_EN.pdf#page=1)
