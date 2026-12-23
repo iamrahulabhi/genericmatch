@@ -3,6 +3,7 @@ import { showSourceCredits } from './source-credits'
 import type { Hit, MatchResult, PriceSource, Reply, Request } from './protocol'
 import { setupPrescription } from './prescription'
 import { setupLocator } from './locator'
+import { setupFamily } from './family'
 
 const form = document.querySelector<HTMLFormElement>('#search-form')!
 const input = document.querySelector<HTMLInputElement>('#brand-search')!
@@ -70,6 +71,7 @@ function send(message: Request) {
 }
 
 const prescription = setupPrescription(send, amount)
+const family = setupFamily(send, amount)
 
 function confirmBrand(name: string) {
   revision++
@@ -122,6 +124,10 @@ function queueSearch() {
 }
 
 function receive({ data }: MessageEvent<Reply>) {
+  if (data.type === 'family' || data.type === 'error' && data.scope === 'family') {
+    family.receive(data)
+    return
+  }
   if (data.type === 'prescription' || data.type === 'error' && data.scope === 'prescription') {
     prescription.receive(data)
     return
@@ -130,6 +136,7 @@ function receive({ data }: MessageEvent<Reply>) {
     ready = true
     queueSearch()
     prescription.ready()
+    family.ready()
     return
   }
   if (data.id !== undefined && data.id !== revision) return
@@ -142,6 +149,7 @@ function receive({ data }: MessageEvent<Reply>) {
     if (data.id === undefined) {
       failed = true
       prescription.fail(data.message)
+      family.fail()
     }
     status.textContent = data.message
   }
@@ -186,10 +194,12 @@ try {
     failed = true
     status.textContent = 'Could not start the local catalogue.'
     prescription.fail(status.textContent)
+    family.fail()
   }
   send({ type: 'load', base: new URL(import.meta.env.BASE_URL, document.baseURI).href })
 } catch {
   failed = true
   status.textContent = 'Could not start the local catalogue.'
   prescription.fail(status.textContent)
+  family.fail()
 }

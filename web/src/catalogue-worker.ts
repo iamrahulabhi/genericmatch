@@ -52,7 +52,7 @@ async function load(base: string) {
   worker.postMessage({ type: 'ready' })
 }
 
-function reportError(error: unknown, id?: number, scope?: 'prescription') {
+function reportError(error: unknown, id?: number, scope?: 'prescription' | 'family') {
   worker.postMessage({
     type: 'error',
     id,
@@ -77,9 +77,10 @@ worker.onmessage = ({ data }) => {
       worker.postMessage({ type: 'match', id: data.id, result })
     } else {
       const estimate = parse<PrescriptionEstimate>(engine.prescription(JSON.stringify(data.items)))
-      worker.postMessage({ type: 'prescription', id: data.id, estimate })
+      worker.postMessage({ type: data.type, id: data.id, estimate })
     }
   } catch (error) {
-    reportError(error, data.id, data.type === 'prescription' ? 'prescription' : undefined)
+    const scope = data.type === 'prescription' || data.type === 'family' ? data.type : undefined
+    reportError(error, data.id, scope)
   }
 }

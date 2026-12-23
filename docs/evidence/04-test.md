@@ -64,7 +64,11 @@ Therapy-group report check. The strict local runs returned 50 of 50 and 150 of 1
 
 Expanded golden check. Hand-labeled 150 additional cases against the local branded and PMBI snapshots. The 300-row local set includes 60 expected abstentions. A baseline run returned 299 correct, one missed, and zero unsafe matches. The miss came from the space in PMBI's methyl ergometrine spelling. Added the verified alias and a normalizer regression case. The strict rerun on the same inputs returned 300 correct and zero wrong, missed, or unsafe matches. The Go suite passed and WASM rebuilt.
 
+Family list check. Headless Chrome added two fictional members and three medicines in the production demo. The family estimate was ₹120.00 branded and ₹90.00 generic per 30 days on two comparable medicines. The shared-ingredient warning appeared only for the member with both products. The first 15-tablet pack showed a 15-day refill estimate at one tablet daily. Reload preserved the list, Export downloaded the expected JSON, and Delete all left an empty list after another reload. No values appeared in URLs or web storage, and all observed HTTP requests were same-origin static assets. Go tests, nine web tests, the WASM rebuild, and the build domain audit passed.
+
 ## Links
+
+- [Family refill and duplicate tests](../../web/test/family.test.mjs)
 
 - [EDQM identity reference for methyl ergometrine](https://sds.edqm.eu/pdf/SDS/EDQM_201600577_1.0_SDS_EN.pdf#page=1)
 
