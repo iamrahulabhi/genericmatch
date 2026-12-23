@@ -66,6 +66,8 @@ Expanded golden check. Hand-labeled 150 additional cases against the local brand
 
 Pharmacist and sharing check. Headless Chrome at 360 px showed the matched generic name, each strength, form, and drug code. A mixed prescription retained the unmatched row without assigning a generic. The savings report printed to a single PDF page. The Web Share API payload was verified with a browser stub, and the fallback downloaded a valid PNG. The canvas drew the amount, app URL, and fixed labels without medicine names. The production build passed the domain audit and issued only same-origin asset requests. A native phone share sheet was not exercised.
 
+Pharmacist acceptance follow-up. At 360 px, the detail text was at least 22 CSS pixels and the dialog fit without horizontal scrolling. Arm's-length readability on a physical phone was not measured. Chrome again printed a single page. The downloaded PNG contained exactly two text elements, the ₹10.00 demo savings figure and the public app URL.
+
 ## Links
 
 - [EDQM identity reference for methyl ergometrine](https://sds.edqm.eu/pdf/SDS/EDQM_201600577_1.0_SDS_EN.pdf#page=1)

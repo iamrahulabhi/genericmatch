@@ -31,28 +31,24 @@ export function showPharmacist(rows: MedicineRow[]) {
   dialog.showModal()
 }
 
-function cardFile(paise: number, demo: boolean): Promise<File | undefined> {
+function cardFile(paise: number): Promise<File | undefined> {
   if (!Number.isSafeInteger(paise)) return Promise.resolve(undefined)
   const currency = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' })
   const canvas = document.createElement('canvas')
   canvas.width = 960
-  canvas.height = 520
+  canvas.height = 360
   const context = canvas.getContext('2d')
   if (!context) return Promise.resolve(undefined)
   context.fillStyle = '#eef5f1'
-  context.fillRect(0, 0, 960, 520)
+  context.fillRect(0, 0, 960, 360)
   context.fillStyle = '#08675b'
-  context.fillRect(0, 0, 18, 520)
+  context.fillRect(0, 0, 960, 12)
   context.fillStyle = '#133835'
-  context.font = '600 36px system-ui'
-  context.fillText('GenericMatch', 64, 89)
-  context.font = '32px system-ui'
-  context.fillText('Estimated monthly savings', 64, 202)
+  context.textAlign = 'center'
   context.font = '700 92px system-ui'
-  context.fillText(currency.format(paise / 100), 64, 313, 832)
-  context.font = '27px system-ui'
-  context.fillText(demo ? 'Fictional demo estimate · 30 days' : 'Catalogue estimate · 30 days', 64, 389)
-  context.fillText(appURL, 64, 459, 832)
+  context.fillText(currency.format(paise / 100), 480, 176, 832)
+  context.font = '32px system-ui'
+  context.fillText(appURL, 480, 267, 832)
   return new Promise(resolve => {
     canvas.toBlob(blob => resolve(blob ? new File([blob], 'genericmatch-savings.png', { type: 'image/png' }) : undefined), 'image/png')
   })
@@ -112,7 +108,7 @@ export function setupPrescriptionActions(amount: (paise?: number) => string) {
     put('print-coverage', `${next.estimated_rows} of ${next.rows.length} medicines included in this 30-day estimate.`)
     put('print-sources', [next.sources.brands, next.sources.janaushadhi].map(source =>
       `${source.publisher || source.source_url || 'Source unavailable'} (retrieved ${source.download_date || 'date unavailable'})`).join(' · '))
-    void cardFile(next.monthly.savings_paise, demo).then(file => {
+    void cardFile(next.monthly.savings_paise).then(file => {
       if (id !== revision) return
       image = file
       share.disabled = !image

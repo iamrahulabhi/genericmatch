@@ -25,7 +25,7 @@ body { margin: 0; }
 #pharmacist-medicines { padding-inline-start: 1.4rem; }
 #pharmacist-medicines li { margin-block: .7rem; padding-block: .45rem; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 #pharmacist-medicines h3 { font-size: clamp(1.35rem, 6vw, 2rem); margin: 0 0 .35rem; }
-#pharmacist-medicines p { font-size: clamp(1.05rem, 4.5vw, 1.35rem); }
+#pharmacist-medicines p { font-size: clamp(1.375rem, 5.5vw, 1.6rem); }
 #savings-print { display: none; }
 
 @media print {
