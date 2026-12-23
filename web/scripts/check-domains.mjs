@@ -6,6 +6,7 @@ import { gunzipSync } from 'node:zlib'
 // Only the tile host serves a runtime resource. The others are outbound
 // links, catalogue provenance, licence text or XML namespace identifiers.
 const allowedDomains = new Set([
+  'iamrahulabhi.github.io', // Public app link printed on the share card.
   'tile.openstreetmap.org',
   'www.openstreetmap.org',
   'www.google.com',

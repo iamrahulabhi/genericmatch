@@ -31,6 +31,8 @@ Type a brand name to see suggestions, then select the full catalogue name to che
 
 Open **Prescription mode** to enter one brand per line or a comma-separated list. Enter tablets per day for any row you want to include in the estimate. A blank daily count still allows an exact catalogue match to be counted. The cost totals include rows with an exact tablet match, known pack prices and quantities, and a positive daily count. Estimates use 30 days per month and 365 days per year.
 
+Choose **Show to pharmacist** on a search result or prescription summary to see the matched generic name, strengths, form, and Jan Aushadhi drug code in large text. Once the prescription has a cost estimate, **Print savings report** prints a one-page cost summary. **Share savings image** opens your device's share menu when image sharing is supported and downloads a PNG otherwise. The image shows the monthly estimate and app URL without medicine names.
+
 Open **Find a nearby Jan Aushadhi Kendra** to use browser location permission or enter a pincode. The list shows up to five Kendras by straight-line distance. A pincode-centre pin is approximate, and directions for one use the listed store address. The locator looks up pincodes against local data and requests OpenStreetMap tiles only when displaying results. [Preparing the locator files](data-sources.md#kendra-locator)
 
 ## GitHub Pages

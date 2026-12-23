@@ -16,6 +16,27 @@ body { margin: 0; }
 .frame { width: min(100% - 2rem, 45rem); margin-inline: auto; }
 .site-header { background: #fff; border-bottom: 1px solid var(--line); }
 .brandmark { display: flex; align-items: center; gap: .65rem; min-height: 3.8rem; font-weight: 750; }
+.export-action, .report-actions { margin-top: .75rem; }
+.report-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+.report-actions button:disabled { opacity: .55; cursor: default; }
+#pharmacist-view { width: min(44rem, calc(100% - 1.5rem)); max-height: 90dvh; padding: clamp(.8rem, 4vw, 1.6rem); border: 1px solid var(--line); border-radius: .8rem; color: inherit; background: #fff; }
+#pharmacist-view::backdrop { background: #183832a8; }
+.pharmacist-header { display: flex; justify-content: space-between; align-items: start; gap: .7rem; }
+#pharmacist-medicines { padding-inline-start: 1.4rem; }
+#pharmacist-medicines li { margin-block: .7rem; padding-block: .45rem; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+#pharmacist-medicines h3 { font-size: clamp(1.35rem, 6vw, 2rem); margin: 0 0 .35rem; }
+#pharmacist-medicines p { font-size: clamp(1.05rem, 4.5vw, 1.35rem); }
+#savings-print { display: none; }
+
+@media print {
+  @page { margin: 16mm; }
+  body:has(#savings-print:not([hidden])) > :not(#savings-print) { display: none !important; }
+  #savings-print:not([hidden]) { display: block; color: #000; font: 12pt/1.45 system-ui, sans-serif; }
+  #savings-print h1 { max-width: none; font-size: 24pt; }
+  #savings-print p, #savings-print dl { margin-block: .65rem; overflow-wrap: anywhere; }
+  #savings-print dl > div { display: flex; justify-content: space-between; gap: .8rem; break-inside: avoid; }
+  #savings-print dd { font-weight: 700; }
+}
 .header-link { margin-inline-start: auto; color: var(--teal); }
 .about section { margin-block-start: 1.5rem; }
 .about p { margin-block-start: .65rem; }

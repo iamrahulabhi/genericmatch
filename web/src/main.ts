@@ -3,6 +3,7 @@ import { showSourceCredits } from './source-credits'
 import type { Hit, MatchResult, PriceSource, Reply, Request } from './protocol'
 import { setupPrescription } from './prescription'
 import { setupLocator } from './locator'
+import { showPharmacist } from './result-actions'
 
 const form = document.querySelector<HTMLFormElement>('#search-form')!
 const input = document.querySelector<HTMLInputElement>('#brand-search')!
@@ -10,6 +11,7 @@ const status = document.getElementById('search-status')!
 const suggestions = document.getElementById('suggestions')!
 const resultCard = document.getElementById('result')!
 const matched = document.getElementById('matched')!
+const showSingle = document.querySelector<HTMLButtonElement>('#show-single-pharmacist')!
 const currency = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' })
 
 let revision = 0
@@ -50,6 +52,8 @@ function showResult(result: MatchResult) {
     put('savings', amount(result.savings_per_brand_pack_paise))
   }
   resultCard.hidden = false
+  showSingle.hidden = !result.pharmacist
+  showSingle.onclick = result.pharmacist ? () => showPharmacist([result]) : null
 }
 
 function amount(paise?: number) {
@@ -148,6 +152,9 @@ function receive({ data }: MessageEvent<Reply>) {
 }
 
 showSourceCredits()
+document.getElementById('close-pharmacist')!.addEventListener('click', () => {
+  document.querySelector<HTMLDialogElement>('#pharmacist-view')!.close()
+})
 if (import.meta.env.VITE_CATALOGUE_MODE === 'demo') {
   document.getElementById('demo-notice')!.hidden = false
   input.placeholder = 'e.g. Example 20 Tablet'

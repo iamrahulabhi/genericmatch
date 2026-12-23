@@ -64,6 +64,8 @@ Therapy-group report check. The strict local runs returned 50 of 50 and 150 of 1
 
 Expanded golden check. Hand-labeled 150 additional cases against the local branded and PMBI snapshots. The 300-row local set includes 60 expected abstentions. A baseline run returned 299 correct, one missed, and zero unsafe matches. The miss came from the space in PMBI's methyl ergometrine spelling. Added the verified alias and a normalizer regression case. The strict rerun on the same inputs returned 300 correct and zero wrong, missed, or unsafe matches. The Go suite passed and WASM rebuilt.
 
+Pharmacist and sharing check. Headless Chrome at 360 px showed the matched generic name, each strength, form, and drug code. A mixed prescription retained the unmatched row without assigning a generic. The savings report printed to a single PDF page. The Web Share API payload was verified with a browser stub, and the fallback downloaded a valid PNG. The canvas drew the amount, app URL, and fixed labels without medicine names. The production build passed the domain audit and issued only same-origin asset requests. A native phone share sheet was not exercised.
+
 ## Links
 
 - [EDQM identity reference for methyl ergometrine](https://sds.edqm.eu/pdf/SDS/EDQM_201600577_1.0_SDS_EN.pdf#page=1)

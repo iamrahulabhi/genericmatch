@@ -9,6 +9,14 @@ export interface PriceSource {
   download_date: string
 }
 
+export interface PharmacistMedicine {
+  name: string
+  drug_code: string
+  form: string
+  release: string
+  ingredients: { name: string; strength: number; unit: string }[]
+}
+
 export interface MatchResult {
   matched: boolean
   brand: string
@@ -24,6 +32,7 @@ export interface MatchResult {
   generic_price_source?: PriceSource
   reason: string
   ceiling?: { ceiling_price_paise: number; unit: string; source_date: string }
+  pharmacist?: PharmacistMedicine
 }
 
 export interface PrescriptionItem {
@@ -43,6 +52,7 @@ export interface PrescriptionEstimate {
     matched: boolean
     costs?: { unit: PeriodCost; monthly: PeriodCost; yearly: PeriodCost }
     status: string
+    pharmacist?: PharmacistMedicine
   }[]
   exact_matches: number
   estimated_rows: number
