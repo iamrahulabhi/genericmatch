@@ -16,7 +16,13 @@ Added two repository Codex skills and documented their inputs and outputs in the
 
 Opened the live About page from search using headless Chrome. The page describes the four catalogue match criteria, abstention, and clinical limits. The search footer identified the fictional snapshots and displayed their dates or marked them unavailable.
 
+The README rewrite links all eight evidence stages and documents the current public demo, CLI release, matching limits, and source credits. The live Pages request returned HTTP 200. GitHub listed six platform archives and a checksum file for v0.1.0. Kaggle metadata identified CC BY-SA 4.0 for the A–Z dataset. Relative links in the README, contributor guide, and matching guide resolved on disk.
+
 ## Links
+
+- [README](../../README.md)
+- [Contributor guide](../../CONTRIBUTING.md)
+- [How matching works](../how-matching-works.md)
 
 - [Live About page](https://iamrahulabhi.github.io/genericmatch/about.html)
 - [Add an ingredient synonym](../../skills/add-synonym/SKILL.md)
