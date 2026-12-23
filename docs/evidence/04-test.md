@@ -66,6 +66,8 @@ Expanded golden check. Hand-labeled 150 additional cases against the local brand
 
 Family list check. Headless Chrome added two fictional members and three medicines in the production demo. The family estimate was ₹120.00 branded and ₹90.00 generic per 30 days on two comparable medicines. The shared-ingredient warning appeared only for the member with both products. The first 15-tablet pack showed a 15-day refill estimate at one tablet daily. Reload preserved the list, Export downloaded the expected JSON, and Delete all left an empty list after another reload. No values appeared in URLs or web storage, and all observed HTTP requests were same-origin static assets. Go tests, nine web tests, the WASM rebuild, and the build domain audit passed.
 
+Family acceptance check. A local production browser run used the Dolo 650 Tablet and Crocin Advance Tablet catalogue records for one fictional member. The list displayed “Both contain paracetamol. Check with your doctor.” The Dolo entry used a 15-tablet pack, two tablets per day, and a start date three days earlier. A hand calculation gives seven complete days of doses, minus three elapsed days, so the expected reminder was “Runs out in 4 days.” Both medicines survived reload and were absent after Delete all and another reload.
+
 ## Links
 
 - [Family refill and duplicate tests](../../web/test/family.test.mjs)
